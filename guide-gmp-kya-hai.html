@@ -76,25 +76,45 @@
 <div class="ticker-wrap" aria-label="Live stock market ticker"><div class="ticker-track" id="tickerTrack"><span class="tick">Live prices load ho rahe hain…</span></div></div>
 <script>
 (function(){
-var syms=[["^NSEI","NIFTY 50"],["^BSESN","SENSEX"],["^NSEBANK","BANK NIFTY"],["RELIANCE.NS","RELIANCE"],["TCS.NS","TCS"],["HDFCBANK.NS","HDFC BANK"],["INFY.NS","INFOSYS"],["SBIN.NS","SBI"],["ITC.NS","ITC"],["LT.NS","L&T"],["ICICIBANK.NS","ICICI BANK"],["TATAMOTORS.NS","TATA MOTORS"]];
-var items=syms.map(function(s){return '<span class="tick"><b>'+s[1]+'</b> …</span>'});
-function render(){var html=items.join('<span class="tick-sep">•</span>');document.getElementById("tickerTrack").innerHTML=html+'<span class="tick-sep">•</span>'+html;}
+var syms=[["^NSEI","NIFTY 50"],["^BSESN","SENSEX"],["^NSEBANK","BANK NIFTY"],["RELIANCE.NS","RELIANCE"],["TCS.NS","TCS"],["HDFCBANK.NS","HDFC BANK"],["INFY.NS","INFOSYS"],["SBIN.NS","SBI"],["ITC.NS","ITC"],["LT.NS","L&T"],["ICICIBANK.NS","ICICI BANK"],["TMPV.NS","TATA MOTORS"]];
+var proxies=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?url=","https://api.codetabs.com/v1/proxy?quest="];
+var got={}, cache={};
+try{cache=JSON.parse(localStorage.getItem("ipoTickerV2")||"{}")}catch(e){cache={}}
 function fmt(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function fetchT(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);return r.json()})}
+function tickHtml(s,p,prev){var ch=p-prev,pc=prev?ch/prev*100:0;
+  return '<span class="tick"><b>'+s[1]+'</b> '+fmt(p)+' <span class="'+(ch>=0?"up":"down")+'">'+(ch>=0?"▲":"▼")+' '+fmt(Math.abs(ch))+' ('+Math.abs(pc).toFixed(2)+'%)</span></span>';}
+var items=syms.map(function(s){var c=cache[s[0]];
+  if(c&&c.p>0&&c.prev>0&&(Date.now()-c.ts)<4*864e5){got[s[0]]=1;return tickHtml(s,c.p,c.prev)}
+  return '<span class="tick"><b>'+s[1]+'</b> …</span>'});
+function render(){var el=document.getElementById("tickerTrack");if(!el)return;
+  var html=items.join('<span class="tick-sep">•</span>');
+  el.innerHTML=html+'<span class="tick-sep">•</span>'+html;}
+function save(){try{localStorage.setItem("ipoTickerV2",JSON.stringify(cache))}catch(e){}}
+function fetchT(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
+  return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()})}
 function one(idx){
-  var s=syms[idx],url="https://query1.finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(s[0])+"?interval=1d&range=1d";
-  var proxies=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?url=","https://api.codetabs.com/v1/proxy?quest="];
-  function attempt(i){
-    if(i>=proxies.length){items[idx]='<span class="tick"><b>'+s[1]+'</b> —</span>';render();return}
-    fetchT(proxies[i]+encodeURIComponent(url),7000).then(function(j){
-      var m=j.chart.result[0].meta,p=m.regularMarketPrice,prev=m.chartPreviousClose||m.previousClose,ch=p-prev,pc=prev?ch/prev*100:0;
-      items[idx]='<span class="tick"><b>'+s[1]+'</b> '+fmt(p)+' <span class="'+(ch>=0?"up":"down")+'">'+(ch>=0?"▲":"▼")+' '+fmt(Math.abs(ch))+' ('+Math.abs(pc).toFixed(2)+'%)</span></span>';render();
-    }).catch(function(){attempt(i+1)});
+  var s=syms[idx];
+  var host=(idx%2)?"query2":"query1";
+  var url="https://"+host+".finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(s[0])+"?interval=1d&range=1d&_="+Date.now();
+  function attempt(n){
+    if(n>=proxies.length){if(!got[s[0]])items[idx]='<span class="tick"><b>'+s[1]+'</b> —</span>';render();return}
+    var proxy=proxies[(idx+n)%proxies.length];
+    fetchT(proxy+encodeURIComponent(url),7000).then(function(j){
+      var m=j.chart.result[0].meta,p=m.regularMarketPrice,prev=m.chartPreviousClose||m.previousClose;
+      if(!(p>0&&prev>0)||Math.abs(p-prev)/prev>0.3)throw new Error("bad price");
+      got[s[0]]=1;cache[s[0]]={p:p,prev:prev,ts:Date.now()};save();
+      items[idx]=tickHtml(s,p,prev);render();
+    }).catch(function(){attempt(n+1)});
   }
   attempt(0);
 }
-function load(){render();syms.forEach(function(s,i){setTimeout(function(){one(i)},i*250)});}
-load(); setTimeout(load,25000); setInterval(load,120000);
+function load(onlyMissing){render();
+  syms.forEach(function(s,i){if(onlyMissing&&got[s[0]])return;
+    setTimeout(function(){one(i)},i*400)});}
+load(false);
+setTimeout(function(){load(true)},20000);
+setTimeout(function(){load(true)},50000);
+setInterval(function(){load(false)},120000);
 })();
 </script>
   </div>
