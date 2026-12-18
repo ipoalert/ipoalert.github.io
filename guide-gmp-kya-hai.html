@@ -94,7 +94,7 @@ function one(idx){
   attempt(0);
 }
 function load(){render();syms.forEach(function(s,i){setTimeout(function(){one(i)},i*250)});}
-load(); setInterval(load,120000);
+load(); setTimeout(load,25000); setInterval(load,120000);
 })();
 </script>
   </div>
