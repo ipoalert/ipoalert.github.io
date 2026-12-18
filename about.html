@@ -62,12 +62,21 @@
   footer a{color:#ffd400;font-weight:800;text-decoration:none}
   .footlinks{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:12px 0 6px}
 .banner-video{display:block;width:100%;max-height:300px;object-fit:cover}
+.ticker-wrap{background:#0b1220;border-top:2px solid #ffc800;border-bottom:2px solid #ffc800}
 </style>
 </head>
 <body>
 <header>
   <video class="banner-video" autoplay muted loop playsinline poster="banner-poster.jpg" aria-label="IPO Alert — Current IPO, GMP, Listing Gain, Daily Update"><source src="banner.mp4" type="video/mp4"></video>
 </header>
+<div class="ticker-wrap" aria-label="Live stock market ticker">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[{"proName":"NSE:NIFTY","title":"NIFTY 50"},{"proName":"BSE:SENSEX","title":"SENSEX"},{"proName":"NSE:BANKNIFTY","title":"BANK NIFTY"},{"proName":"NSE:RELIANCE","title":"RELIANCE"},{"proName":"NSE:TCS","title":"TCS"},{"proName":"NSE:HDFCBANK","title":"HDFC BANK"},{"proName":"NSE:INFY","title":"INFOSYS"},{"proName":"NSE:SBIN","title":"SBI"},{"proName":"NSE:TATAMOTORS","title":"TATA MOTORS"},{"proName":"NSE:ITC","title":"ITC"},{"proName":"NSE:LT","title":"L&T"},{"proName":"NSE:ADANIENT","title":"ADANI ENT"}],"showSymbolLogo":true,"isTransparent":false,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}
+    </script>
+  </div>
+</div>
 <nav>
   <a href="index.html">Home</a>
   <a href="index.html#current">Current IPO</a>
