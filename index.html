@@ -105,10 +105,12 @@
 <div class="ticker-wrap" aria-label="Live stock market ticker"><div class="ticker-track" id="tickerTrack"><span class="tick">Live prices load ho rahe hain…</span></div></div>
 <script>
 (function(){
-var syms=[["^NSEI","NIFTY 50"],["^BSESN","SENSEX"],["^NSEBANK","BANK NIFTY"],["RELIANCE.NS","RELIANCE"],["TCS.NS","TCS"],["HDFCBANK.NS","HDFC BANK"],["INFY.NS","INFOSYS"],["SBIN.NS","SBI"],["ITC.NS","ITC"],["LT.NS","L&T"],["ICICIBANK.NS","ICICI BANK"],["TMPV.NS","TATA MOTORS"]];
-var proxies=["https://api.allorigins.win/raw?url=","https://corsproxy.io/?url=","https://api.codetabs.com/v1/proxy?quest="];
+/* [Yahoo symbol, label, Moneycontrol code (direct CORS source, null if none), alternate Yahoo symbol] */
+var syms=[["^NSEI","NIFTY 50",null,null],["^BSESN","SENSEX",null,null],["^NSEBANK","BANK NIFTY",null,null],["RELIANCE.NS","RELIANCE","RI","500325.BO"],["TCS.NS","TCS","TCS","532540.BO"],["HDFCBANK.NS","HDFC BANK","HDF01","500180.BO"],["INFY.NS","INFOSYS","IT","500209.BO"],["SBIN.NS","SBI","SBI","500112.BO"],["ITC.NS","ITC","ITC","500875.BO"],["LT.NS","L&T","LT","500510.BO"],["ICICIBANK.NS","ICICI BANK","ICI02","532174.BO"],["TMPV.NS","TATA MOTORS",null,"500570.BO"]];
+var proxies=["https://api.allorigins.win/raw?url=","https://api.codetabs.com/v1/proxy?quest=","https://api.allorigins.win/get?url="];
 var got={}, cache={};
-try{cache=JSON.parse(localStorage.getItem("ipoTickerV2")||"{}")}catch(e){cache={}}
+try{localStorage.removeItem("ipoTickerV2")}catch(e){}
+try{cache=JSON.parse(localStorage.getItem("ipoTickerV3")||"{}")}catch(e){cache={}}
 function fmt(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function tickHtml(s,p,prev){var ch=p-prev,pc=prev?ch/prev*100:0;
   return '<span class="tick"><b>'+s[1]+'</b> '+fmt(p)+' <span class="'+(ch>=0?"up":"down")+'">'+(ch>=0?"▲":"▼")+' '+fmt(Math.abs(ch))+' ('+Math.abs(pc).toFixed(2)+'%)</span></span>';}
@@ -118,18 +120,25 @@ var items=syms.map(function(s){var c=cache[s[0]];
 function render(){var el=document.getElementById("tickerTrack");if(!el)return;
   var html=items.join('<span class="tick-sep">•</span>');
   el.innerHTML=html+'<span class="tick-sep">•</span>'+html;}
-function save(){try{localStorage.setItem("ipoTickerV2",JSON.stringify(cache))}catch(e){}}
+function save(){try{localStorage.setItem("ipoTickerV3",JSON.stringify(cache))}catch(e){}}
 function fetchT(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
-  return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.json()})}
+  return fetch(u,{signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error(r.status);return r.text()})}
+function parseJson(txt){var j=JSON.parse(txt);
+  if(j&&typeof j.contents==="string")return JSON.parse(j.contents);
+  return j;}
+function yahooUrl(sym,idx){var host=(idx%2)?"query2":"query1";
+  return "https://"+host+".finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(sym)+"?interval=1d&range=1d&_="+Date.now();}
 function one(idx){
-  var s=syms[idx];
-  var host=(idx%2)?"query2":"query1";
-  var url="https://"+host+".finance.yahoo.com/v8/finance/chart/"+encodeURIComponent(s[0])+"?interval=1d&range=1d&_="+Date.now();
+  var s=syms[idx], tries=[];
+  if(s[2])tries.push({kind:"mc",url:"https://priceapi.moneycontrol.com/pricefeed/nse/equitycash/"+s[2]});
+  proxies.forEach(function(p,i){tries.push({kind:"yahoo",url:proxies[(idx+i)%proxies.length]+encodeURIComponent(yahooUrl(s[0],idx))})});
+  if(s[3])proxies.forEach(function(p,i){tries.push({kind:"yahoo",url:proxies[(idx+i)%proxies.length]+encodeURIComponent(yahooUrl(s[3],idx+1))})});
   function attempt(n){
-    if(n>=proxies.length){if(!got[s[0]])items[idx]='<span class="tick"><b>'+s[1]+'</b> —</span>';render();return}
-    var proxy=proxies[(idx+n)%proxies.length];
-    fetchT(proxy+encodeURIComponent(url),7000).then(function(j){
-      var m=j.chart.result[0].meta,p=m.regularMarketPrice,prev=m.chartPreviousClose||m.previousClose;
+    if(n>=tries.length){if(!got[s[0]])items[idx]='<span class="tick"><b>'+s[1]+'</b> —</span>';render();return}
+    fetchT(tries[n].url,7000).then(function(txt){
+      var j=parseJson(txt), p, prev;
+      if(tries[n].kind==="mc"){p=parseFloat(j.data.pricecurrent);prev=parseFloat(j.data.priceprevclose);}
+      else{var m=j.chart.result[0].meta;p=m.regularMarketPrice;prev=m.chartPreviousClose||m.previousClose;}
       if(!(p>0&&prev>0)||Math.abs(p-prev)/prev>0.3)throw new Error("bad price");
       got[s[0]]=1;cache[s[0]]={p:p,prev:prev,ts:Date.now()};save();
       items[idx]=tickHtml(s,p,prev);render();
@@ -138,11 +147,13 @@ function one(idx){
   attempt(0);
 }
 function load(onlyMissing){render();
-  syms.forEach(function(s,i){if(onlyMissing&&got[s[0]])return;
-    setTimeout(function(){one(i)},i*400)});}
+  var order=syms.map(function(s,i){return i}).sort(function(a,b){
+    return (got[syms[a][0]]?1:0)-(got[syms[b][0]]?1:0);});
+  var k=0;
+  order.forEach(function(i){if(onlyMissing&&got[syms[i][0]])return;
+    setTimeout(function(){one(i)},(k++)*300)});}
 load(false);
-setTimeout(function(){load(true)},20000);
-setTimeout(function(){load(true)},50000);
+[15000,35000,60000,90000].forEach(function(ms){setTimeout(function(){load(true)},ms)});
 setInterval(function(){load(false)},120000);
 })();
 </script>
@@ -183,7 +194,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>17–21 Dec 2026 • Subs 2.32x (Day 2)</small></td>
         <td>₹404 – ₹425</td>
         <td>35 shares<small>₹14,875</small></td>
-        <td><span class="gmp">₹90 approx</span></td>
+        <td><span class="gmp">₹90 (21.2%) approx</span></td>
         <td>24 Dec<small>Allotment 22 Dec</small></td>
       </tr>
       <tr>
@@ -191,7 +202,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>18–22 Dec 2026 • Subs ~2.91–3.09x (Day 1)</small></td>
         <td>₹512 – ₹539</td>
         <td>27 shares<small>₹14,553</small></td>
-        <td><span class="gmp">₹275–₹307 approx</span></td>
+        <td><span class="gmp">₹275–₹307 (51.0%–57.0%) approx</span></td>
         <td>28 Dec<small>Allotment 23 Dec</small></td>
       </tr>
       <tr>
@@ -199,7 +210,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>18–22 Dec 2026 • Subs ~0.01–0.05x (Day 1)</small></td>
         <td>₹144 – ₹145</td>
         <td>103 units<small>₹14,935</small></td>
-        <td><span class="gmp flat">₹0 approx</span></td>
+        <td><span class="gmp flat">₹0 (0.0%) approx</span></td>
         <td>31 Dec<small>Allotment 28 Dec</small></td>
       </tr>
       <tr>
@@ -207,7 +218,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>17–21 Dec 2026 • Subs 3.73x (Day 2)</small></td>
         <td>₹774 – ₹819</td>
         <td>18 shares<small>₹14,742</small></td>
-        <td><span class="gmp">₹24–₹26 approx</span></td>
+        <td><span class="gmp">₹24–₹26 (2.9%–3.2%) approx</span></td>
         <td>24 Dec<small>Allotment 22 Dec</small></td>
       </tr>
       <tr>
@@ -215,7 +226,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>17–21 Dec 2026 • Subs 0.09x (Day 2)</small></td>
         <td>₹255 – ₹268</td>
         <td>55 shares<small>₹14,740</small></td>
-        <td><span class="gmp flat">₹0 approx</span></td>
+        <td><span class="gmp flat">₹0 (0.0%) approx</span></td>
         <td>24 Dec<small>Allotment 22 Dec</small></td>
       </tr>
       <tr>
@@ -223,7 +234,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge">OPEN</span><small>17–21 Dec 2026 • Subs 1.41x (Day 2)</small></td>
         <td>₹145 – ₹153</td>
         <td>90 shares<small>₹13,770</small></td>
-        <td><span class="gmp">₹5–₹6 approx</span></td>
+        <td><span class="gmp">₹5–₹6 (3.3%–3.9%) approx</span></td>
         <td>24 Dec<small>Allotment 22 Dec</small></td>
       </tr>
     </table>
@@ -239,7 +250,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge soon">UPCOMING</span><small>22–24 Dec 2026</small></td>
         <td>₹129 – ₹136</td>
         <td>110 shares<small>₹14,960</small></td>
-        <td><span class="gmp">₹6–₹7 approx</span>
+        <td><span class="gmp">₹6–₹7 (4.4%–5.1%) approx</span></td>
         <td>30 Dec<small>Allotment 28 Dec</small></td>
       </tr>
       <tr>
@@ -247,7 +258,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge soon">UPCOMING</span><small>22–24 Dec 2026</small></td>
         <td>₹93 – ₹98</td>
         <td>153 shares<small>₹14,994</small></td>
-        <td><span class="gmp">₹6–₹7.50 approx</span></td>
+        <td><span class="gmp">₹6–₹7.50 (6.1%–7.7%) approx</span></td>
         <td>30 Dec<small>Allotment 28 Dec</small></td>
       </tr>
       <tr>
@@ -255,7 +266,7 @@ setInterval(function(){load(false)},120000);
         <td><span class="badge soon">UPCOMING</span><small>22–24 Dec 2026</small></td>
         <td>₹134 – ₹142</td>
         <td>105 shares<small>₹14,910</small></td>
-        <td><span class="gmp">₹6–₹7.50 approx</span></td>
+        <td><span class="gmp">₹6–₹7.50 (4.2%–5.3%) approx</span></td>
         <td>30 Dec<small>Allotment 28 Dec</small></td>
       </tr>
     </table>
@@ -277,8 +288,8 @@ setInterval(function(){load(false)},120000);
   <h2 id="news">📰 IPO News <span class="hl">Hindi</span></h2>
   <p class="sub">Aaj ki badi IPO khabrein aasan Hindi me — subscription, GMP aur listing updates.</p>
   <div class="newscards">
-    <a href="news.html"><span class="ntag">Subscription</span><b>Anjali Labtech IPO पहले दिन करीब 3 गुना सब्सक्राइब</b><span>GMP करीब ₹275–₹307 (अनऑफिशियल)। बंद 22 दिसंबर, लिस्टिंग 28 दिसंबर।</span><span class="ndate">19 दिसंबर 2026</span></a>
-    <a href="news.html"><span class="ntag">Subscription</span><b>Carlsberg 2.32x, APPL Containers 3.73x — दोनों 21 दिसंबर बंद</b><span>Carlsberg GMP करीब ₹90, APPL GMP करीब ₹24–₹26 (अनऑफिशियल)। लिस्टिंग 24 दिसंबर।</span><span class="ndate">19 दिसंबर 2026</span></a>
+    <a href="news.html"><span class="ntag">Subscription</span><b>Anjali Labtech IPO पहले दिन करीब 3 गुना सब्सक्राइब</b><span>GMP करीब ₹275–₹307 (51.0%–57.0%, अनऑफिशियल)। बंद 22 दिसंबर, लिस्टिंग 28 दिसंबर।</span><span class="ndate">19 दिसंबर 2026</span></a>
+    <a href="news.html"><span class="ntag">Subscription</span><b>Carlsberg 2.32x, APPL Containers 3.73x — दोनों 21 दिसंबर बंद</b><span>Carlsberg GMP करीब ₹90 (21.2%), APPL GMP करीब ₹24–₹26 (2.9%–3.2%) (अनऑफिशियल)। लिस्टिंग 24 दिसंबर।</span><span class="ndate">19 दिसंबर 2026</span></a>
     <a href="news.html"><span class="ntag listing">Allotment</span><b>Svatantra और Sillverton बंद — अलॉटमेंट 21 दिसंबर</b><span>Sillverton करीब 7.47x और Svatantra करीब 2.31–2.45x सब्सक्राइब हुए। लिस्टिंग 23 दिसंबर।</span><span class="ndate">19 दिसंबर 2026</span></a>
     <a href="news.html"><span class="ntag upcoming">Upcoming</span><b>22 दिसंबर से तीन नए मेनबोर्ड IPO, फिर 28 को Transline</b><span>Krishna Buildspace, Sagar Defence, Supreet Chemicals 22 को खुलेंगे; Transline Technologies 28 दिसंबर से।</span><span class="ndate">19 दिसंबर 2026</span></a>
   </div>
