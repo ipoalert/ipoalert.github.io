@@ -13,96 +13,175 @@ function detect(){
  if(TZ[tz]) return TZ[tz];
  return 'en';
 }
-var originals=[], curLang='hi';
+var originals=[], curLang=null, userSwitched=false;
+/* Mahine/din ke naam: API aksar English month chhod deta hai, isliye deterministic badlav */
+var MONTHS={
+ hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
+ bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
+ ta:['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'],
+ te:['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'],
+ mr:['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'],
+ gu:['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર'],
+ kn:['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'],
+ ml:['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ'],
+ pa:['ਜਨਵਰੀ','ਫਰਵਰੀ','ਮਾਰਚ','ਅਪ੍ਰੈਲ','ਮਈ','ਜੂਨ','ਜੁਲਾਈ','ਅਗਸਤ','ਸਤੰਬਰ','ਅਕਤੂਬਰ','ਨਵੰਬਰ','ਦਸੰਬਰ']};
+var MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var MONTH_ABBR=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Sept','Oct','Nov','Dec'];
+var DAYWORD={hi:'दिन',bn:'দিন',ta:'நாள்',te:'రోజు',mr:'दिवस',gu:'દિવસ',kn:'ದಿನ',ml:'ദിവസം',pa:'ਦਿਨ'};
+function dateWords(lang,s){
+ if(lang==='en'||!MONTHS[lang]) return s;
+ var out=s;
+ MONTH_EN.forEach(function(m,i){ out=out.replace(new RegExp('\\b'+m+'\\b','g'),MONTHS[lang][i]); });
+ MONTH_ABBR.forEach(function(m){ var idx=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Sep','Oct','Nov','Dec'].indexOf(m); out=out.replace(new RegExp('\\b'+m+'\\b','g'),MONTHS[lang][idx]); });
+ if(DAYWORD[lang]) out=out.replace(/\bDay\s+(\d+)\b/g,DAYWORD[lang]+' $1');
+ return out;
+}
 function phraseApply(lang,t){
  var dev=(t.match(/[\u0900-\u097F]/g)||[]).length;
- if(lang!=='hi' && dev>Math.max(8,t.length*0.15)) return t; /* lambi Devanagari API engine karega */
+ if(lang!=='hi' && dev>Math.max(8,t.length*0.15)) return dateWords(lang,t); /* lambi Devanagari API engine karega */
  var list=PHRASES[lang]||[], s=t.split('Allotment').join('\u0001ALOT\u0001').split('allotment').join('\u0001alot\u0001');
  for(var i=0;i<list.length;i++){ var k=list[i][0], v=list[i][1]; if(!k||k===v) continue;
    if(/^[A-Za-z]{1,3}$/.test(k)){ s=s.replace(new RegExp('\\b'+k+'\\b','g'),v); }
    else s=s.split(k).join(v);
  }
- return s.split('\u0001ALOT\u0001').join('Allotment').split('\u0001alot\u0001').join('allotment');
-}
-var HINGLISH_RE=/\b(hai|hain|hoga|honge|kareeb|khulenge|khulega|aaj|kal|subah|shaam|raat|aur|mein|nahi|nahin|sirf|roz|saari|khabrein|khabar|padhein|padho|dekho|jaankari|taaza|bhi|tha|thi|hue|hui|gaya|gayi|raha|rahe|karke|liye|wala|wali|sabhi|kul|teeno|dono|pehle|baad|abhi|jald|samjho|samjha|kya|kyun|kaise|hota|hoti|hote|karna|karein|karo|milega|milta|chahiye|wala)\b/i;
-function fullyDone(lang,s){
- var dev=(s.match(/[\u0900-\u097F]/g)||[]).length;
- if(lang!=='hi' && dev>Math.max(4,s.length*0.08)) return false;
- if(lang!=='hi' && HINGLISH_RE.test(s)) return false;
- return true;
+ return dateWords(lang,s.split('\u0001ALOT\u0001').join('Allotment').split('\u0001alot\u0001').join('allotment'));
 }
 var origTitle=document.title, apiSeq=0;
-function cacheGet(lang,t){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr-'+lang)||'{}'); return c[t]||null; }catch(e){ return null; } }
-function cacheSet(lang,map){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr-'+lang)||'{}'); for(var k in map) c[k]=map[k]; var keys=Object.keys(c); if(keys.length>600){ var nc={}; keys.slice(-600).forEach(function(k){nc[k]=c[k];}); c=nc; } localStorage.setItem('ipoalert-tr-'+lang,JSON.stringify(c)); }catch(e){} }
-function protect(t){ var toks=[]; var s=t.replace(/(IPO Alert India|IPO Alert|@[\w.]+|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/g,function(m){ toks.push(m); return '\u0002'+(toks.length-1)+'\u0002'; }); return {s:s,toks:toks}; }
-function unprotect(s,toks){ return s.replace(/\u0002(\d+)\u0002/g,function(m,i){ return toks[+i]||m; }); }
+/* Cache v2: purani garbled entries (YouTube 0, title 0 — ... | 1) apne aap bekaar */
+function cacheGet(lang,t){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr2-'+lang)||'{}'); return c[t]||null; }catch(e){ return null; } }
+function cacheSet(lang,map){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr2-'+lang)||'{}'); for(var k in map) c[k]=map[k]; var keys=Object.keys(c); if(keys.length>600){ var nc={}; keys.slice(-600).forEach(function(k){nc[k]=c[k];}); c=nc; } localStorage.setItem('ipoalert-tr2-'+lang,JSON.stringify(c)); }catch(e){} }
+/* Protect token: control-char token Google strip kar deta tha, isliye alphanumeric token */
+function protect(t){ var toks=[]; var s=t.replace(/(@[\w.]+|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/g,function(m){ toks.push(m); return ' ZXQ'+(toks.length-1)+'QXZ '; }); return {s:s,toks:toks}; }
+function unprotect(s,toks){ return s.replace(/ZXQ\s*(\d+)\s*QXZ/gi,function(m,i){ return toks[+i]||''; }).replace(/\s{2,}/g,' ').trim(); }
 function needsApi(lang,t){
  if(lang==='hi') return false;
  if(!/[A-Za-z\u0900-\u097F]/.test(t)) return false;
  if(/^[@#][\w.]+$/.test(t)||/^https?:\/\//.test(t)) return false;
  return true;
 }
+/* Lambe text ko chhote hisso me todo: pehle vakya, phir clause, phir shabd */
+function splitParts(t,max){
+ max=max||420;
+ var sents=t.split(/(?<=[\u0964.!?;])\s+/), pieces=[];
+ sents.forEach(function(sent){
+  if(sent.length<=max){ pieces.push(sent); return; }
+  var clauses=sent.split(/(?<=,)\s+/), buf='';
+  clauses.forEach(function(cl){
+   if(cl.length>max){
+    if(buf){pieces.push(buf);buf='';}
+    var words=cl.split(/\s+/), wb='';
+    words.forEach(function(w){ if((wb+' '+w).length>max&&wb){pieces.push(wb);wb=w;} else wb=wb?wb+' '+w:w; });
+    if(wb) pieces.push(wb);
+   } else if((buf+' '+cl).length>max&&buf){ pieces.push(buf); buf=cl; }
+   else buf=buf?buf+' '+cl:cl;
+  });
+  if(buf) pieces.push(buf);
+ });
+ var parts=[],buf2='';
+ pieces.forEach(function(p){ if((buf2+' '+p).length>max&&buf2){parts.push(buf2);buf2=p;} else buf2=buf2?buf2+' '+p:p; });
+ if(buf2) parts.push(buf2);
+ return parts;
+}
+function fetchTr(lang,q){
+ var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(q);
+ return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+  if(!j||!j[0]) throw new Error('empty');
+  return j[0].map(function(seg){return seg[0]||'';}).join('');
+ });
+}
+function translateOne(lang,text){
+ var pr=protect(text);
+ return fetchTr(lang,pr.s).then(function(out){ return dateWords(lang,unprotect(out,pr.toks)); })
+  .catch(function(){ return fetchTr(lang,pr.s).then(function(out){ return dateWords(lang,unprotect(out,pr.toks)); }); });
+}
 function apiTranslate(lang,items,seq){
- /* items: [{o,t}] unique texts; batch via separator, chunk <1200 chars */
  var expanded=[];
  items.forEach(function(it){
-  if(it.t.length<=1100){ expanded.push(it); return; }
-  var parts=[],buf='';
-  it.t.split(/(?<=[\u0964.!?])\s+/).forEach(function(sent){ if((buf+' '+sent).length>900&&buf){parts.push(buf);buf=sent;} else buf=buf?buf+' '+sent:sent; });
-  if(buf) parts.push(buf);
-  it.parts=parts.map(function(pt){ var sub={o:it.o,t:pt,parent:it}; expanded.push(sub); return sub; });
+  if(it.t.length<=420){ expanded.push(it); return; }
+  it.parts=splitParts(it.t,420).map(function(pt){ var sub={o:it.o,t:pt,parent:it}; expanded.push(sub); return sub; });
  });
- items=expanded;
+ /* Chhote chunk: kul 900 char, zyada se zyada 6 item — separator bigadne ka chance kam */
  var chunks=[],cur=[],len=0;
- items.forEach(function(it){ var L=it.t.length+6; if(len+L>1200&&cur.length){chunks.push(cur);cur=[];len=0;} cur.push(it); len+=L; });
+ expanded.forEach(function(it){ var L=it.t.length+6; if((len+L>900||cur.length>=6)&&cur.length){chunks.push(cur);cur=[];len=0;} cur.push(it); len+=L; });
  if(cur.length) chunks.push(cur);
  var chain=Promise.resolve();
  chunks.forEach(function(chunk){
   chain=chain.then(function(){
    if(seq!==apiSeq) return;
+   function settle(it,tr){
+    if(!tr) return;
+    if(it.parent){ it.result=tr; }
+    else { var m={}; m[it.t]=tr; cacheSet(lang,m); it.o.node.nodeValue=it.o.orig.replace(it.t,tr); it.o.doneLang=lang; }
+   }
+   function individually(){
+    var c=Promise.resolve();
+    chunk.forEach(function(it){ c=c.then(function(){ if(seq!==apiSeq||it.result) return; return translateOne(lang,it.t).then(function(tr){ settle(it,tr); }).catch(function(){}); }); });
+    return c;
+   }
+   if(chunk.length===1) return individually();
    var prot=chunk.map(function(it){return protect(it.t);});
    var q=prot.map(function(x){return x.s;}).join('\n@@@\n');
-   var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(q);
-   return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
-    if(seq!==apiSeq||!j||!j[0]) return;
-    var out=j[0].map(function(seg){return seg[0]||'';}).join('');
+   return fetchTr(lang,q).then(function(out){
+    if(seq!==apiSeq) return;
     var parts=out.split(/\s*@@@\s*/);
-    if(parts.length!==chunk.length) return; /* separator bigda to is chunk ko chhod do, dictionary wala hissa bana rahega */
-    var map={};
-    chunk.forEach(function(it,idx){ var tr=unprotect(parts[idx].trim(),prot[idx].toks); if(tr){ if(it.parent){ it.result=tr; } else { map[it.t]=tr; it.o.node.nodeValue=it.o.orig.replace(it.t,tr); } } });
-    cacheSet(lang,map);
-   }).catch(function(){ /* API fail: dictionary/phrase wala hissa pehle se laga hai, page nahi tootega */ });
+    if(parts.length!==chunk.length) return individually(); /* separator bigda to ek-ek karke, chunk drop nahi */
+    chunk.forEach(function(it,idx){ settle(it,dateWords(lang,unprotect(parts[idx].trim(),prot[idx].toks))); });
+   }).catch(function(){ return individually(); });
   });
  });
  return chain.then(function(){
-  var map={};
-  items.forEach(function(it){ if(it.parts&&it.parts.every(function(x){return x.result;})){ var tr=it.parts.map(function(x){return x.result;}).join(' '); map[it.t]=tr; it.o.node.nodeValue=it.o.orig.replace(it.t,tr); } });
-  if(Object.keys(map).length) cacheSet(lang,map);
+  items.forEach(function(it){
+   if(!it.parts) return;
+   var got=it.parts.filter(function(x){return x.result;}).length;
+   if(!got) return;
+   /* Kuch hissa fail ho tab bhi baaki translate dikhao; poora mile tabhi cache */
+   var tr=it.parts.map(function(x){return x.result||x.t;}).join(' ');
+   it.o.node.nodeValue=it.o.orig.replace(it.t,tr);
+   if(got===it.parts.length){ var m={}; m[it.t]=tr; cacheSet(lang,m); it.o.doneLang=lang; }
+  });
  });
 }
-function apply(lang){
- curLang=lang; var seq=++apiSeq;
+function setTitle(lang){
+ var d=DICT[lang]||{}, tt=origTitle.trim();
+ if(lang==='hi'){ document.title=origTitle; return; }
+ var ready=d[tt]||cacheGet(lang,tt);
+ if(ready){ document.title=dateWords(lang,ready); return; }
+ document.title=origTitle; /* API aane tak asli title surakshit, garbled nahi */
+ if(!needsApi(lang,tt)) return;
+ var seq=apiSeq;
+ translateOne(lang,tt).then(function(tr){
+  if(seq!==apiSeq||curLang!==lang) return;
+  /* Suraksha jaanch: token bacha ho, bahut chhota ho, ya sirf ank/separator ho to asli title rakho */
+  if(!tr||/ZXQ/i.test(tr)||tr.length<Math.max(8,tt.length*0.35)||/^[\d\s\|\-\u2014]+$/.test(tr)) return;
+  var m={}; m[tt]=tr; cacheSet(lang,m);
+  document.title=tr;
+ }).catch(function(){});
+}
+function apply(lang,subset){
+ var langChanged=(lang!==curLang);
+ curLang=lang;
+ var seq=langChanged?++apiSeq:apiSeq; /* same language dobara apply API ko cancel nahi karega */
  document.documentElement.lang=lang;
  var d=DICT[lang]||{}, pending=[], seen={};
- originals.forEach(function(o){ var t=o.orig.trim(); var out=null;
-  if(lang==='hi'){ o.node.nodeValue=d[t]?o.orig.replace(t,d[t]):o.orig; return; }
+ (subset||originals).forEach(function(o){ var t=o.orig.trim(); var out=null;
+  if(lang==='hi'){ o.node.nodeValue=d[t]?o.orig.replace(t,d[t]):o.orig; o.doneLang='hi'; return; }
+  if(o.doneLang===lang) return;
   if(d[t]) out=d[t];
   else { var c=cacheGet(lang,t); if(c) out=c; }
-  if(out!==null){ o.node.nodeValue=o.orig.replace(t,out); return; }
+  if(out!==null){ o.node.nodeValue=o.orig.replace(t,dateWords(lang,out)); o.doneLang=lang; return; }
   var p=phraseApply(lang,t);
   o.node.nodeValue=o.orig.replace(t,(p!==t?p:t)); /* turant phrase fallback, API baad me sudharega */
   if(needsApi(lang,t)&&!seen[t]){ seen[t]=1; pending.push({o:o,t:t}); }
   else if(needsApi(lang,t)){ pending.push({o:o,t:t}); }
  });
- if(document.title){ var tt=origTitle.trim(); document.title=(lang==='hi'?origTitle:(d[tt]||cacheGet(lang,tt)||phraseApply(lang,origTitle))); }
  var sel=document.getElementById('ipo-lang-select'); if(sel) sel.value=lang;
+ if(langChanged||subset===undefined) setTitle(lang);
  if(lang!=='hi'&&pending.length){
-  var uniq={},items=[]; var ttq=origTitle.trim(); if(needsApi(lang,ttq)&&!d[ttq]&&!cacheGet(lang,ttq)) pending.push({o:{node:{nodeValue:''},orig:ttq},t:ttq});
+  var uniq={},items=[];
   pending.forEach(function(it){ if(!uniq[it.t]){uniq[it.t]=it;items.push(it);} });
   apiTranslate(lang,items,seq).then(function(){
    if(seq!==apiSeq) return;
-   pending.forEach(function(it){ var c=cacheGet(lang,it.t); if(c) it.o.node.nodeValue=it.o.orig.replace(it.t,c); });
-   var tt2=origTitle.trim(),ct=cacheGet(lang,tt2); if(ct) document.title=ct;
+   pending.forEach(function(it){ var c=cacheGet(lang,it.t); if(c){ it.o.node.nodeValue=it.o.orig.replace(it.t,dateWords(lang,c)); it.o.doneLang=lang; } });
   });
  }
 }
@@ -124,11 +203,25 @@ function init(){
  var sel=document.createElement('select'); sel.id='ipo-lang-select'; sel.setAttribute('aria-label','Language / भाषा');
  sel.style.cssText='background:#1d2b45;color:#fff;border:0;border-radius:999px;padding:5px 8px;font:700 13px Poppins,system-ui,sans-serif;max-width:130px';
  LANGS.forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=NAMES[l];sel.appendChild(o);});
- sel.addEventListener('change',function(){ try{localStorage.setItem('ipoalert-lang',sel.value);}catch(e){} apply(sel.value); });
+ sel.addEventListener('change',function(){ userSwitched=true; try{localStorage.setItem('ipoalert-lang',sel.value);}catch(e){} apply(sel.value); });
  bar.appendChild(sel); document.body.appendChild(bar);
- apply(detect());
- /* Ticker/dynamic content baad me aaye to use bhi current language me karo */
- try{ var mo=new MutationObserver(function(muts){ var fresh=false; muts.forEach(function(m){ m.addedNodes.forEach(function(nd){ if(nd.nodeType===1&&nd.id!=='ipo-lang-bar'&&!(nd.classList&&nd.classList.contains('notranslate'))){ if(collect(nd).length) fresh=true; } else if(nd.nodeType===3&&nd.nodeValue.trim()&&nd.parentElement&&!nd.parentElement.closest('.notranslate')){ if(collect(nd.parentElement).length) fresh=true; } }); }); if(fresh) apply(curLang); }); mo.observe(document.body,{childList:true,subtree:true}); }catch(e){}
+ apply(detect()); /* saved choice pehli baar me hi lagu */
+ /* Der se aaya content (ticker/iframe) bhi saved language me: load par aur 1.5s baad dobara */
+ function lateApply(){ var fresh=collect(document.body); apply(curLang,fresh.length?fresh:undefined); }
+ if(document.readyState!=='complete') window.addEventListener('load',lateApply);
+ setTimeout(lateApply,1500);
+ try{ var moTimer=null;
+  var mo=new MutationObserver(function(muts){ var fresh=[];
+   muts.forEach(function(m){ m.addedNodes.forEach(function(nd){
+    if(nd.nodeType===1&&nd.id!=='ipo-lang-bar'&&!(nd.classList&&nd.classList.contains('notranslate'))) fresh=fresh.concat(collect(nd));
+    else if(nd.nodeType===3&&nd.nodeValue.trim()&&nd.parentElement&&!nd.parentElement.closest('.notranslate')) fresh=fresh.concat(collect(nd.parentElement));
+   }); });
+   if(!fresh.length) return;
+   clearTimeout(moTimer);
+   moTimer=setTimeout(function(){ apply(curLang,fresh); },600); /* debounce: API cancel nahi hoga */
+  });
+  mo.observe(document.body,{childList:true,subtree:true});
+ }catch(e){}
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();

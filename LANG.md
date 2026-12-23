@@ -31,3 +31,11 @@
 - Google Translate widget layer hata diya (body translate nahi karta tha, bar selector dhakta tha, "Allotment" ko "Allotinnt" garble karta tha).
 - Ab lang.js dictionary/phrase ke baad bache text nodes ko translate.googleapis.com gtx endpoint se batch (@@@ separator, 1200-char chunk) me translate karta hai, localStorage `ipoalert-tr-<lang>` cache ke saath. API fail ho to dictionary hissa bana rehta hai.
 - @handle/URL/email/"IPO Alert" brand protect hote hain. Lambe paragraph sentence-split hote hain.
+
+## 23 Dec fix 2: lamba paragraph, title, saved-language, month/Day
+- Protect token ab alphanumeric `ZXQ<n>QXZ` hai. Purana control-char token Google strip karke sirf ank chhod deta tha — wahi tab title "0 — ... | 1" aur footer "YouTube 0" garble tha. Cache key `ipoalert-tr2-<lang>` kar di, purani garbled cache apne aap bekaar.
+- Lamba paragraph: 420-char hisse (vakya -> clause -> shabd), chunk kul 900 char / max 6 item. Separator (@@@) bigde to poora chunk drop nahi hota, ek-ek karke dobara translate hota hai; kuch hissa fail ho to baaki translate dikhta hai, cache sirf poora milne par.
+- Tab title alag se translate hota hai, suraksha jaanch ke saath (token bacha/bahut chhota/sirf ank ho to asli title rehta hai). API aane tak asli title dikhta hai.
+- Saved language pehli load par hi lagu; MutationObserver debounce (600ms) ke saath sirf naye node translate karta hai aur same-language re-apply chalti API ko cancel nahi karta (pehle ticker/dynamic node har baar sequence cancel kar dete the, isliye article Hindi khulta tha). Window load + 1.5s par late content ke liye dobara apply.
+- Mahine ke naam (January/Dec aadi) aur "Day 1" har language me deterministic badalte hain, API result par bhi.
+- Local test (jsdom + asli gtx API, dopahar-1143 article, saved English): paragraph Devanagari 601 -> 0, title pura English, "YouTube @ipoalertin" sahi, Bengali me paragraph Bengali, "28 Dec" -> "28 ডিসেম্বর", "Day 1" -> "দিন 1".
