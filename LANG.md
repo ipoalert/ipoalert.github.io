@@ -26,3 +26,8 @@
 - "Allotinnt" typo dictionary me tha hi nahi; wo GT garble tha. Ab "Allotment" har language me phrase/dictionary se hota hai aur notranslate surakshit hai.
 - Ticker/dynamic content baad me aaye to MutationObserver use current language me kar deta hai.
 - Seema: lambi Devanagari news headline/body GT layer par nirbhar hai; GT load na ho to wo Hindi rahegi, baaki UI phir bhi translate rahega.
+
+## 23 Dec update: GT widget hata, API engine
+- Google Translate widget layer hata diya (body translate nahi karta tha, bar selector dhakta tha, "Allotment" ko "Allotinnt" garble karta tha).
+- Ab lang.js dictionary/phrase ke baad bache text nodes ko translate.googleapis.com gtx endpoint se batch (@@@ separator, 1200-char chunk) me translate karta hai, localStorage `ipoalert-tr-<lang>` cache ke saath. API fail ho to dictionary hissa bana rehta hai.
+- @handle/URL/email/"IPO Alert" brand protect hote hain. Lambe paragraph sentence-split hote hain.
