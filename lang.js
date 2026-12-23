@@ -28,30 +28,51 @@ var MONTHS={
 var MONTH_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 var MONTH_ABBR=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Sept','Oct','Nov','Dec'];
 var DAYWORD={hi:'दिन',bn:'দিন',ta:'நாள்',te:'రోజు',mr:'दिवस',gu:'દિવસ',kn:'ದಿನ',ml:'ദിവസം',pa:'ਦਿਨ'};
+
+/* Bache English tukde: API/dict/cache jo bhi chhode, ye hamesha badlenge */
+var FRAG={
+ hi:[['Fixed price issue','निश्चित कीमत इश्यू'],['Fixed price','निश्चित कीमत'],['fixed price','निश्चित कीमत'],['Allotment','अलॉटमेंट'],['allotment','अलॉटमेंट'],['Applicable','लागू'],['shares','शेयर'],['lots','लॉट'],['share','शेयर'],['lot','लॉट'],['Live','लाइव'],['Fixed','निश्चित'],['fixed','निश्चित']],
+ bn:[['Fixed price issue','নির্দিষ্ট দামের ইস্যু'],['Fixed price','নির্দিষ্ট দাম'],['fixed price','নির্দিষ্ট দাম'],['Allotment','অ্যালটমেন্ট'],['allotment','অ্যালটমেন্ট'],['Applicable','প্রযোজ্য'],['shares','শেয়ার'],['lots','লট'],['share','শেয়ার'],['lot','লট'],['Live','লাইভ'],['Fixed','নির্দিষ্ট'],['fixed','নির্দিষ্ট']],
+ ta:[['Fixed price issue','நிலையான விலை வெளியீடு'],['Fixed price','நிலையான விலை'],['fixed price','நிலையான விலை'],['Allotment','ஒதுக்கீடு'],['allotment','ஒதுக்கீடு'],['Applicable','பொருந்தும்'],['shares','பங்குகள்'],['lots','லாட்கள்'],['share','பங்கு'],['lot','லாட்'],['Live','நேரலை'],['Fixed','நிலையான'],['fixed','நிலையான']],
+ te:[['Fixed price issue','స్థిర ధర ఇష్యూ'],['Fixed price','స్థిర ధర'],['fixed price','స్థిర ధర'],['Allotment','కేటాయింపు'],['allotment','కేటాయింపు'],['Applicable','వర్తించే'],['shares','షేర్లు'],['lots','లాట్లు'],['share','షేరు'],['lot','లాట్'],['Live','లైవ్'],['Fixed','స్థిర'],['fixed','స్థిర']],
+ mr:[['Fixed price issue','निश्चित किंमत इश्यू'],['Fixed price','निश्चित किंमत'],['fixed price','निश्चित किंमत'],['Allotment','अलॉटमेंट'],['allotment','अलॉटमेंट'],['Applicable','लागू'],['shares','शेअर्स'],['lots','लॉट'],['share','शेअर'],['lot','लॉट'],['Live','लाइव्ह'],['Fixed','निश्चित'],['fixed','निश्चित']],
+ gu:[['Fixed price issue','નિશ્ચિત કિંમત ઇશ્યૂ'],['Fixed price','નિશ્ચિત કિંમત'],['fixed price','નિશ્ચિત કિંમત'],['Allotment','ફાળવણી'],['allotment','ફાળવણી'],['Applicable','લાગુ'],['shares','શેર'],['lots','લોટ'],['share','શેર'],['lot','લોટ'],['Live','લાઈવ'],['Fixed','નિશ્ચિત'],['fixed','નિશ્ચિત']],
+ kn:[['Fixed price issue','ಸ್ಥಿರ ಬೆಲೆ ಇಶ್ಯೂ'],['Fixed price','ಸ್ಥಿರ ಬೆಲೆ'],['fixed price','ಸ್ಥಿರ ಬೆಲೆ'],['Allotment','ಹಂಚಿಕೆ'],['allotment','ಹಂಚಿಕೆ'],['Applicable','ಅನ್ವಯವಾಗುವ'],['shares','ಷೇರುಗಳು'],['lots','ಲಾಟ್‌ಗಳು'],['share','ಷೇರು'],['lot','ಲಾಟ್'],['Live','ಲೈವ್'],['Fixed','ಸ್ಥಿರ'],['fixed','ಸ್ಥಿರ']],
+ ml:[['Fixed price issue','നിശ്ചിത വില ഇഷ്യൂ'],['Fixed price','നിശ്ചിത വില'],['fixed price','നിശ്ചിത വില'],['Allotment','അലോട്ട്മെന്റ്'],['allotment','അലോട്ട്മെന്റ്'],['Applicable','ബാധകമായ'],['shares','ഓഹരികൾ'],['lots','ലോട്ടുകൾ'],['share','ഓഹരി'],['lot','ലോട്ട്'],['Live','ലൈവ്'],['Fixed','നിശ്ചിത'],['fixed','നിശ്ചിത']],
+ pa:[['Fixed price issue','ਨਿਸ਼ਚਿਤ ਕੀਮਤ ਇਸ਼ੂ'],['Fixed price','ਨਿਸ਼ਚਿਤ ਕੀਮਤ'],['fixed price','ਨਿਸ਼ਚਿਤ ਕੀਮਤ'],['Allotment','ਅਲਾਟਮੈਂਟ'],['allotment','ਅਲਾਟਮੈਂਟ'],['Applicable','ਲਾਗੂ'],['shares','ਸ਼ੇਅਰ'],['lots','ਲਾਟ'],['share','ਸ਼ੇਅਰ'],['lot','ਲਾਟ'],['Live','ਲਾਈਵ'],['Fixed','ਨਿਸ਼ਚਿਤ'],['fixed','ਨਿਸ਼ਚਿਤ']]};
 function dateWords(lang,s){
  if(lang==='en'||!MONTHS[lang]) return s;
  var out=s;
  MONTH_EN.forEach(function(m,i){ out=out.replace(new RegExp('\\b'+m+'\\b','g'),MONTHS[lang][i]); });
- MONTH_ABBR.forEach(function(m){ var idx=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Sep','Oct','Nov','Dec'].indexOf(m); out=out.replace(new RegExp('\\b'+m+'\\b','g'),MONTHS[lang][idx]); });
+ var ABBR_IDX={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Sept:8,Oct:9,Nov:10,Dec:11};
+ MONTH_ABBR.forEach(function(m){ var idx=ABBR_IDX[m]; if(idx===undefined||!MONTHS[lang][idx]) return; out=out.replace(new RegExp('\\b'+m+'\\b','g'),MONTHS[lang][idx]); });
  if(DAYWORD[lang]) out=out.replace(/\bDay\s+(\d+)\b/g,DAYWORD[lang]+' $1');
+ (FRAG[lang]||[]).forEach(function(pair){ out=out.replace(new RegExp('\\b'+pair[0].replace(/ /g,'\\s+')+'\\b','g'),pair[1]); });
  return out;
 }
 function phraseApply(lang,t){
  var dev=(t.match(/[\u0900-\u097F]/g)||[]).length;
  if(lang!=='hi' && dev>Math.max(8,t.length*0.15)) return dateWords(lang,t); /* lambi Devanagari API engine karega */
- var list=PHRASES[lang]||[], s=t.split('Allotment').join('\u0001ALOT\u0001').split('allotment').join('\u0001alot\u0001');
+ var list=PHRASES[lang]||[], s=t;
  for(var i=0;i<list.length;i++){ var k=list[i][0], v=list[i][1]; if(!k||k===v) continue;
    if(/^[A-Za-z]{1,3}$/.test(k)){ s=s.replace(new RegExp('\\b'+k+'\\b','g'),v); }
    else s=s.split(k).join(v);
  }
- return dateWords(lang,s.split('\u0001ALOT\u0001').join('Allotment').split('\u0001alot\u0001').join('allotment'));
+ return dateWords(lang,s);
 }
 var origTitle=document.title, apiSeq=0;
-/* Cache v2: purani garbled entries (YouTube 0, title 0 — ... | 1) apne aap bekaar */
-function cacheGet(lang,t){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr2-'+lang)||'{}'); return c[t]||null; }catch(e){ return null; } }
-function cacheSet(lang,map){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr2-'+lang)||'{}'); for(var k in map) c[k]=map[k]; var keys=Object.keys(c); if(keys.length>600){ var nc={}; keys.slice(-600).forEach(function(k){nc[k]=c[k];}); c=nc; } localStorage.setItem('ipoalert-tr2-'+lang,JSON.stringify(c)); }catch(e){} }
+/* Cache v3: purani garbled/undefined/pm entries apne aap bekaar */
+function cacheGet(lang,t){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); return c[t]||null; }catch(e){ return null; } }
+function cacheSet(lang,map){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); for(var k in map) c[k]=map[k]; var keys=Object.keys(c); if(keys.length>600){ var nc={}; keys.slice(-600).forEach(function(k){nc[k]=c[k];}); c=nc; } localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(c)); }catch(e){} }
 /* Protect token: control-char token Google strip kar deta tha, isliye alphanumeric token */
-function protect(t){ var toks=[]; var s=t.replace(/(@[\w.]+|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/g,function(m){ toks.push(m); return ' ZXQ'+(toks.length-1)+'QXZ '; }); return {s:s,toks:toks}; }
+var DAYPART={en:['AM','PM'],bn:['সকাল','দুপুর'],ta:['காலை','மதியம்'],te:['ఉదయం','మధ్యాహ్నం'],mr:['सकाळ','दुपार'],gu:['સવાર','બપોર'],kn:['ಬೆಳಗ್ಗೆ','ಮಧ್ಯಾಹ್ನ'],ml:['രാവിലെ','ഉച്ചയ്ക്ക്'],pa:['ਸਵੇਰ','ਦੁਪਹਿਰ'],hi:['सुबह','दोपहर']};
+function protect(t,lang){ var toks=[]; function tok(v){ toks.push(v); return ' ZXQ'+(toks.length-1)+'QXZ '; }
+ var dp=DAYPART[lang]||DAYPART.en;
+ /* दोपहर 11:43 = 11:43 AM, दोपहर 12:30/1:15 = PM, सुबह = AM, शाम/रात = PM — API ulta na kare */
+ var s=t.replace(/(सुबह|दोपहर|शाम|रात)\s*(\d{1,2}):(\d{2})(\s*बजे)?/g,function(m,part,h,mi){ h=+h; var pm=(part==='शाम'||part==='रात')||(part==='दोपहर'&&h>=12)||(part==='दोपहर'&&h<5); if(part==='रात'&&h===12) pm=false; return tok(h+':'+mi+' '+(pm?dp[1]:dp[0])); });
+ s=s.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(\s*(?:AM|PM|am|pm|IST))?\b/g,function(m){ return tok(m.trim()); });
+ s=s.replace(/(@[\w.]+|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/g,function(m){ return tok(m); });
+ return {s:s,toks:toks}; }
 function unprotect(s,toks){ return s.replace(/ZXQ\s*(\d+)\s*QXZ/gi,function(m,i){ return toks[+i]||''; }).replace(/\s{2,}/g,' ').trim(); }
 function needsApi(lang,t){
  if(lang==='hi') return false;
@@ -90,7 +111,7 @@ function fetchTr(lang,q){
  });
 }
 function translateOne(lang,text){
- var pr=protect(text);
+ var pr=protect(text,lang);
  return fetchTr(lang,pr.s).then(function(out){ return dateWords(lang,unprotect(out,pr.toks)); })
   .catch(function(){ return fetchTr(lang,pr.s).then(function(out){ return dateWords(lang,unprotect(out,pr.toks)); }); });
 }
@@ -119,7 +140,7 @@ function apiTranslate(lang,items,seq){
     return c;
    }
    if(chunk.length===1) return individually();
-   var prot=chunk.map(function(it){return protect(it.t);});
+   var prot=chunk.map(function(it){return protect(it.t,lang);});
    var q=prot.map(function(x){return x.s;}).join('\n@@@\n');
    return fetchTr(lang,q).then(function(out){
     if(seq!==apiSeq) return;
