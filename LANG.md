@@ -13,3 +13,9 @@
 - Phrase fallback translates future dynamic Hinglish strings (dates/status/GMP lines) in English mode.
 - Long Hindi stock-market news articles (stock-market-news.html cards/body, news/ articles, news-1..8 redirect titles) stay Hindi in every language; phrase engine skips mostly-Devanagari text so it is not garbled. To make article body English, hourly news must publish an English version per article (separate field/URL) — not done yet.
 - Source dicts: en-dict-a.json, en-dict-b.json, en-dict-c.json (merged into lang.js; do not deploy these three).
+
+## Sab kuchh har language me (23 Dec 2026, Ankush: "sab kuchh translate hona chahiye har language me ek ek word")
+- DICT ab saari 10 languages me 413-413 strings hai (hi/en/bn/ta/te/mr/gu/kn/ml/pa). Hindi mode bhi pure Devanagari hai. Source files: dict-hi.json, dict-bn.json, dict-ta.json, dict-te.json, dict-mr.json, dict-gu.json, dict-kn.json, dict-ml.json, dict-pa.json, en-source-413.json (deploy sirf lang.js karna hai, ye source JSON deploy mat karo).
+- Dictionary se translate hue hisse `notranslate` span me band hote hain. Baaki bacha hua text — lambi Hindi news article ki headline/body, stock-market-news cards, roz badalne wali nayi lines — Google Translate layer (translate.google.com element, pageLanguage hi) usi chuni hui language me translate karta hai. Isse har ghante ki nayi khabar bhi bina dictionary update ke har language me translate hogi.
+- Shart: har naye page/article me lang.js tag lazmi rakho, warna translation nahi hoga. News article Hindi (Devanagari) me hi likho, wahi source language hai.
+- Seema: Google Translate layer internet par nirbhar hai; agar wo load na ho to dictionary wala UI phir bhi translate rahega, sirf news body Hindi reh jayegi. Machine translation me kabhi-kabhi shabd ajeeb ho sakta hai; number/company naam aam taur par waise hi rehte hain. Page title dictionary/phrase se badalta hai, news article ka title tab tak Hindi reh sakta hai.
