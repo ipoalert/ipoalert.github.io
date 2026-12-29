@@ -246,3 +246,20 @@ function init(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+/*sharebar-inject: WhatsApp/Telegram/X share buttons homepage + news articles par*/
+(function(){try{
+ var p=location.pathname; if(!(p==='/'||p.endsWith('/index.html')||p.indexOf('/news/')>-1)) return;
+ function add(){ if(document.getElementById('sharebar')) return;
+  var u=encodeURIComponent(location.href.split('#')[0]),t=encodeURIComponent(document.title);
+  var d=document.createElement('div'); d.id='sharebar';
+  d.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:18px auto;padding:14px;max-width:760px;background:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(16,35,63,.10)';
+  function btn(txt,bg,href){var a=document.createElement('a');a.textContent=txt;a.href=href;a.target='_blank';a.rel='noopener';a.style.cssText='background:'+bg+';color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px;border-radius:999px';return a;}
+  var b=document.createElement('b');b.textContent='Doston ko share karo:';b.style.cssText='font-size:14px;color:#10233f';d.appendChild(b);
+  d.appendChild(btn('WhatsApp','#25d366','https://wa.me/?text='+t+'%20'+u));
+  d.appendChild(btn('Telegram','#229ed9','https://t.me/share/url?url='+u+'&text='+t));
+  d.appendChild(btn('X par share','#000','https://twitter.com/intent/tweet?text='+t+'&url='+u));
+  var f=document.querySelector('footer'); if(f&&f.parentNode) f.parentNode.insertBefore(d,f); else document.body.appendChild(d);
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+}catch(e){}})();
