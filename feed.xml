@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Tue, 29 Dec 2026 12:45:41 +0000</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 13:15:52 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>शाम 6:43 अपडेट: Conceptia IPO दूसरे दिन 194.49 गुना भरा, कल आखिरी दिन; Shriram Food 5.72 गुना, Transline 3.30 गुना, Oswal Cables 1.40 गुना</title>
+    <link>https://ipoalert.in/news/2026-12-29-shaam-1843-conceptia-194-guna-shriram-572-transline-330-oswal-140.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-shaam-1843-conceptia-194-guna-shriram-572-transline-330-oswal-140.html</guid>
+    <pubDate>Tue, 29 Dec 2026 18:45:52 +0530</pubDate>
+    <description>दूसरे दिन के अंतिम आंकड़े: Conceptia Technologies SME IPO 194.49 गुना भरा, GMP ₹47 (58.0%) unofficial। तीनों मेनबोर्ड IPO भी पूरे भरे — Shriram Food 5.72 गुना, Transline 3.30 गुना, Oswal Cables 1.40 गुना। चारों में बोली कल 30 दिसंबर को बंद होगी।</description>
+    <enclosure url="https://ipoalert.in/news-img/shaam-1843-conceptia-194-guna-shriram-572-transline-330-oswal-140-29dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>शाम 5:43 अपडेट: कल 4 IPO की listing — Supreet Chemicals 45.24 गुना भरा था, Sagar Defence 1.84 गुना; Conceptia करीब 171 गुना, कल 4 IPO की बोली का आखिरी दिन</title>
     <link>https://ipoalert.in/news/2026-12-29-shaam-1743-kal-4-listing-supreet-sagar-krishna-conceptia-171.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Sun, 27 Dec 2026 17:51:32 +0530</pubDate>
     <description>सोमवार 28 दिसंबर को CIAN Agro, PG Electroplast, JK Cement और Mahindra Holidays weekend filings की वजह से focus में रहेंगे। CIAN Agro ने बेला, नागपुर में 350 MW क्षमता के लिए ₹3,842 करोड़ का plan मंजूर किया, PG Electroplast की Sri City और Supa इकाइयों में trial production शुरू हुआ, JK Cement असम के 31 hectare limestone block के लिए preferred bidder बना और Mahindra Holidays को ₹59.95 करोड़ की आयकर demand मिली, जिसे कंपनी चुनौती देगी।</description>
     <enclosure url="https://ipoalert.in/news-img/shaam-1743-somvaar-focus-cian-3842-pg-jk-mahindra-27dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>दोपहर 4:43 अपडेट: साल के आखिरी हफ्ते में 5 बड़े trigger — सोमवार IIP आंकड़ा, मंगलवार Nifty expiry, बुधवार Fed minutes, गुरुवार Sensex expiry; 1 जनवरी को भारत खुला, अमेरिका बंद</title>
-    <link>https://ipoalert.in/news/2026-12-27-dopahar-1643-aakhiri-hafta-iip-nifty-expiry-fed-minutes-sensex-expiry.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-27-dopahar-1643-aakhiri-hafta-iip-nifty-expiry-fed-minutes-sensex-expiry.html</guid>
-    <pubDate>Sun, 27 Dec 2026 16:47:54 +0530</pubDate>
-    <description>2026 के आखिरी कारोबारी हफ्ते में सोमवार 28 दिसंबर को नवंबर का IIP आंकड़ा आएगा (अक्टूबर में 13.2% बढ़ा था), मंगलवार 29 दिसंबर को Nifty की मासिक expiry, बुधवार 30 दिसंबर को Fed की FOMC बैठक के minutes और गुरुवार 31 दिसंबर को Sensex expiry होगी। पिछले हफ्ते Nifty 1.7% गिरकर 25,280 पर बंद हुआ था; दिसंबर में FII ने ₹4,664 करोड़ बेचे, DII ने ₹38,163 करोड़ खरीदे। Brent crude 0.80 प्रति बैरल पर है और 1 जनवरी को भारतीय बाजार खुलेगा जबकि अमेरिका बंद रहेगा।</description>
-    <enclosure url="https://ipoalert.in/news-img/dopahar-1643-aakhiri-hafta-iip-expiry-fed-minutes-27dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
