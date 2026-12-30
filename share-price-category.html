@@ -182,7 +182,7 @@ function cardHtml(s,idx){
  +'<div class="stat"><div class="lbl">📆 1 साल का हाई</div><div class="val notranslate" id="yh-'+idx+'">—</div><div class="rel" id="yhr-'+idx+'"></div></div>'
  +'<div class="stat low"><div class="lbl">📆 1 साल का लो</div><div class="val notranslate" id="yl-'+idx+'">—</div><div class="rel above" id="ylr-'+idx+'"></div></div>'
  +'</div>'
- +'<div class="note">भाव और हाई-लो Yahoo Finance (NSE) से, रोज़ अपडेट होता है।</div>'
+ +'<div class="note">भाव और हाई-लो Yahoo Finance (NSE) से, हर सप्ताह अपडेट होता है।</div>'
  +'</div>';
 }
 
@@ -285,6 +285,7 @@ function applySearch(){
 document.getElementById("search").addEventListener("input",applySearch);
 document.getElementById("sort").addEventListener("change",renderGrid);
 
+var currentCat="penny", seq=0, loadedCount=0;
 renderTabs();
 /* share-data.json se sab data ek saath — page khulte hi turant dikhega */
 fetch("share-data.json?v="+new Date().toISOString().slice(0,10))
