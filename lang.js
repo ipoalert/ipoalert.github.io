@@ -220,6 +220,7 @@ function apply(lang,subset,force){
  curLang=lang;
  var seq=langChanged?++apiSeq:apiSeq; /* same language dobara apply API ko cancel nahi karega */
  document.documentElement.lang=lang;
+ if(langChanged){ try{ document.dispatchEvent(new CustomEvent('ipo-lang',{detail:lang})); }catch(e){} } /* page apna ready-made English/Hindi data turant badal sake (Richest 100) */
  var d=DICT[lang]||{}, pending=[], seen={};
  (subset||originals).forEach(function(o){ var t=o.orig.trim(); var out=null;
   if(lang==='hi'){ o.node.nodeValue=d[t]?o.orig.replace(t,d[t]):o.orig; o.doneLang='hi'; return; }
