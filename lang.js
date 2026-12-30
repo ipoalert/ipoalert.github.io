@@ -51,6 +51,7 @@ function dateWords(lang,s){
  return out;
 }
 function phraseApply(lang,t){
+ if(t.length>60) return dateWords(lang,t); /* lamba paragraph: dictionary/phrase tukde garbled karte the, pura API se translate hoga */
  var dev=(t.match(/[\u0900-\u097F]/g)||[]).length;
  if(lang!=='hi' && dev>Math.max(8,t.length*0.15)) return dateWords(lang,t); /* lambi Devanagari API engine karega */
  var list=PHRASES[lang]||[], s=t;
@@ -67,14 +68,14 @@ var origTitle=document.title, apiSeq=0;
    par yehi sabse badi deri thi. Limit bhi 600 se badhai: us page ke ~1100 unique
    text 600-cache se evict ho jate the, isliye duplicate label kabhi translate nahi hote the. */
 var cacheMem={}, cacheTimers={};
-function cacheLoad(lang){ if(!cacheMem[lang]){ try{ cacheMem[lang]=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); }catch(e){ cacheMem[lang]={}; } } return cacheMem[lang]; }
+function cacheLoad(lang){ if(!cacheMem[lang]){ try{ cacheMem[lang]=JSON.parse(localStorage.getItem('ipoalert-tr4-'+lang)||'{}'); }catch(e){ cacheMem[lang]={}; } } return cacheMem[lang]; }
 function cacheGet(lang,t){ return cacheLoad(lang)[t]||null; }
 function cacheSet(lang,map){ var c=cacheLoad(lang); for(var k in map) c[k]=map[k];
  clearTimeout(cacheTimers[lang]);
  cacheTimers[lang]=setTimeout(function(){ try{ var keys=Object.keys(c), out=c;
    if(keys.length>2500){ out={}; keys.slice(-2500).forEach(function(k){out[k]=c[k];}); }
-   localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(out));
-  }catch(e){ try{ var keys2=Object.keys(c), out2={}; keys2.slice(-800).forEach(function(k){out2[k]=c[k];}); localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(out2)); }catch(e2){} } },800); }
+   localStorage.setItem('ipoalert-tr4-'+lang,JSON.stringify(out));
+  }catch(e){ try{ var keys2=Object.keys(c), out2={}; keys2.slice(-800).forEach(function(k){out2[k]=c[k];}); localStorage.setItem('ipoalert-tr4-'+lang,JSON.stringify(out2)); }catch(e2){} } },800); }
 /* Protect token: control-char token Google strip kar deta tha, isliye alphanumeric token */
 var DAYPART={en:['AM','PM'],bn:['সকাল','দুপুর'],ta:['காலை','மதியம்'],te:['ఉదయం','మధ్యాహ్నం'],mr:['सकाळ','दुपार'],gu:['સવાર','બપોર'],kn:['ಬೆಳಗ್ಗೆ','ಮಧ್ಯಾಹ್ನ'],ml:['രാവിലെ','ഉച്ചയ്ക്ക്'],pa:['ਸਵੇਰ','ਦੁਪਹਿਰ'],hi:['सुबह','दोपहर']};
 function protect(t,lang){ var toks=[]; function tok(v){ toks.push(v); return ' ZXQ'+(toks.length-1)+'QXZ '; }
@@ -83,6 +84,7 @@ function protect(t,lang){ var toks=[]; function tok(v){ toks.push(v); return ' Z
  var s=t.replace(/(सुबह|दोपहर|शाम|रात)\s*(\d{1,2}):(\d{2})(\s*बजे)?/g,function(m,part,h,mi){ h=+h; var pm=(part==='शाम'||part==='रात')||(part==='दोपहर'&&h>=12)||(part==='दोपहर'&&h<5); if(part==='रात'&&h===12) pm=false; return tok(h+':'+mi+' '+(pm?dp[1]:dp[0])); });
  s=s.replace(/\b\d{1,2}:\d{2}(?::\d{2})?(\s*(?:AM|PM|am|pm|IST))?\b/g,function(m){ return tok(m.trim()); });
  s=s.replace(/(@[\w.]+|https?:\/\/\S+|[\w.+-]+@[\w-]+\.[\w.]+)/g,function(m){ return tok(m); });
+ s=s.replace(/\bIPO ALERT( INDIA)?\b|\bIPO Alert( India)?\b|ipoalert\.in/g,function(m){ return tok(m); });
  return {s:s,toks:toks}; }
 function unprotect(s,toks){ return s.replace(/ZXQ\s*(\d+)\s*QXZ/gi,function(m,i){ return toks[+i]||''; }).replace(/\s{2,}/g,' ').trim(); }
 function needsApi(lang,t){
@@ -115,7 +117,8 @@ function splitParts(t,max){
  return parts;
 }
 function fetchTr(lang,q){
- var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(q);
+ var sl=/[\u0900-\u097F]/.test(q)?'hi':'auto'; /* Devanagari source = Hindi pakka; baaki purana auto */
+ var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+encodeURIComponent(lang)+'&dt=t&q='+encodeURIComponent(q);
  return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
   if(!j||!j[0]) throw new Error('empty');
   return j[0].map(function(seg){return seg[0]||'';}).join('');
@@ -245,6 +248,7 @@ function collect(root){
    var p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
    var tag=p.tagName; if(tag==='SCRIPT'||tag==='STYLE'||tag==='OPTION') return NodeFilter.FILTER_REJECT;
    if(p.closest&&p.closest('#ipo-lang-bar')) return NodeFilter.FILTER_REJECT;
+   if(p.closest&&p.closest('.notranslate')) return NodeFilter.FILTER_REJECT; /* naam/company/symbol kabhi translate nahi */
    return NodeFilter.FILTER_ACCEPT;}});
  var n,added=[]; while(n=walker.nextNode()){
   var known=nodeSet?nodeSet.has(n):originals.some(function(o){return o.node===n;});
