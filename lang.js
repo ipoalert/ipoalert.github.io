@@ -13,7 +13,7 @@ function detect(){
  if(TZ[tz]) return TZ[tz];
  return 'en';
 }
-var originals=[], curLang=null, userSwitched=false;
+var originals=[], curLang=null, userSwitched=false, nodeSet=(typeof Set!=='undefined'?new Set():null), placeholders=[];
 /* Mahine/din ke naam: API aksar English month chhod deta hai, isliye deterministic badlav */
 var MONTHS={
  hi:['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'],
@@ -62,8 +62,19 @@ function phraseApply(lang,t){
 }
 var origTitle=document.title, apiSeq=0;
 /* Cache v3: purani garbled/undefined/pm entries apne aap bekaar */
-function cacheGet(lang,t){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); return c[t]||null; }catch(e){ return null; } }
-function cacheSet(lang,map){ try{ var c=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); for(var k in map) c[k]=map[k]; var keys=Object.keys(c); if(keys.length>600){ var nc={}; keys.slice(-600).forEach(function(k){nc[k]=c[k];}); c=nc; } localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(c)); }catch(e){} }
+/* Cache memory me rakho: pehle har text node par poora cache JSON parse hota tha
+   aur har translated item par poora cache stringify — 100-card wale page (2500+ node)
+   par yehi sabse badi deri thi. Limit bhi 600 se badhai: us page ke ~1100 unique
+   text 600-cache se evict ho jate the, isliye duplicate label kabhi translate nahi hote the. */
+var cacheMem={}, cacheTimers={};
+function cacheLoad(lang){ if(!cacheMem[lang]){ try{ cacheMem[lang]=JSON.parse(localStorage.getItem('ipoalert-tr3-'+lang)||'{}'); }catch(e){ cacheMem[lang]={}; } } return cacheMem[lang]; }
+function cacheGet(lang,t){ return cacheLoad(lang)[t]||null; }
+function cacheSet(lang,map){ var c=cacheLoad(lang); for(var k in map) c[k]=map[k];
+ clearTimeout(cacheTimers[lang]);
+ cacheTimers[lang]=setTimeout(function(){ try{ var keys=Object.keys(c), out=c;
+   if(keys.length>2500){ out={}; keys.slice(-2500).forEach(function(k){out[k]=c[k];}); }
+   localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(out));
+  }catch(e){ try{ var keys2=Object.keys(c), out2={}; keys2.slice(-800).forEach(function(k){out2[k]=c[k];}); localStorage.setItem('ipoalert-tr3-'+lang,JSON.stringify(out2)); }catch(e2){} } },800); }
 /* Protect token: control-char token Google strip kar deta tha, isliye alphanumeric token */
 var DAYPART={en:['AM','PM'],bn:['সকাল','দুপুর'],ta:['காலை','மதியம்'],te:['ఉదయం','మధ్యాహ్నం'],mr:['सकाळ','दुपार'],gu:['સવાર','બપોર'],kn:['ಬೆಳಗ್ಗೆ','ಮಧ್ಯಾಹ್ನ'],ml:['രാവിലെ','ഉച്ചയ്ക്ക്'],pa:['ਸਵੇਰ','ਦੁਪਹਿਰ'],hi:['सुबह','दोपहर']};
 function protect(t,lang){ var toks=[]; function tok(v){ toks.push(v); return ' ZXQ'+(toks.length-1)+'QXZ '; }
@@ -121,18 +132,25 @@ function apiTranslate(lang,items,seq){
   if(it.t.length<=420){ expanded.push(it); return; }
   it.parts=splitParts(it.t,420).map(function(pt){ var sub={o:it.o,t:pt,parent:it}; expanded.push(sub); return sub; });
  });
- /* Chhote chunk: kul 900 char, zyada se zyada 6 item — separator bigadne ka chance kam */
+ /* Chunk: URL-encoded kul ~2600 char, zyada se zyada 12 item. Pehle 900/6 tha —
+    bade page par 200+ API request banti thi (deri + rate-limit risk), ab aadhi reh jati hain.
+    Encoded lambai napte hain taaki Devanagari text me URL hadd se bada na ho. */
  var chunks=[],cur=[],len=0;
- expanded.forEach(function(it){ var L=it.t.length+6; if((len+L>900||cur.length>=6)&&cur.length){chunks.push(cur);cur=[];len=0;} cur.push(it); len+=L; });
+ expanded.forEach(function(it){ var L=encodeURIComponent(it.t).length+12; if((len+L>2600||cur.length>=12)&&cur.length){chunks.push(cur);cur=[];len=0;} cur.push(it); len+=L; });
  if(cur.length) chunks.push(cur);
- var chain=Promise.resolve();
- chunks.forEach(function(chunk){
-  chain=chain.then(function(){
+ /* Chunk ek-ek karke (sequential) chalte the: bade page par 200+ chunk = kai minute,
+    user ko lagta tha language change kaam hi nahi kar raha. Ab 6 chunk saath-saath,
+    document order me shuru hote hain taaki upar ka content pehle translate ho. */
+ function processChunk(chunk){
+  return Promise.resolve().then(function(){
    if(seq!==apiSeq) return;
    function settle(it,tr){
     if(!tr) return;
     if(it.parent){ it.result=tr; }
-    else { var m={}; m[it.t]=tr; cacheSet(lang,m); it.o.node.nodeValue=it.o.orig.replace(it.t,tr); it.o.doneLang=lang; }
+    else { var m={}; m[it.t]=tr; cacheSet(lang,m);
+     /* Duplicate text ke saare node yahin set karo — pehle duplicate cache par nirbhar the
+        aur cache eviction se reh jate the */
+     (it.os||[it.o]).forEach(function(o){ o.node.nodeValue=o.orig.replace(it.t,tr); o.doneLang=lang; }); }
    }
    function individually(){
     var c=Promise.resolve();
@@ -149,16 +167,20 @@ function apiTranslate(lang,items,seq){
     chunk.forEach(function(it,idx){ settle(it,dateWords(lang,unprotect(parts[idx].trim(),prot[idx].toks))); });
    }).catch(function(){ return individually(); });
   });
- });
- return chain.then(function(){
+ }
+ var chunkIdx=0;
+ function chunkWorker(){ if(chunkIdx>=chunks.length||seq!==apiSeq) return Promise.resolve();
+  var chunk=chunks[chunkIdx++]; return processChunk(chunk).then(chunkWorker); }
+ var workers=[]; for(var wi=0;wi<Math.min(6,chunks.length);wi++) workers.push(chunkWorker());
+ return Promise.all(workers).then(function(){
   items.forEach(function(it){
    if(!it.parts) return;
    var got=it.parts.filter(function(x){return x.result;}).length;
    if(!got) return;
    /* Kuch hissa fail ho tab bhi baaki translate dikhao; poora mile tabhi cache */
    var tr=it.parts.map(function(x){return x.result||x.t;}).join(' ');
-   it.o.node.nodeValue=it.o.orig.replace(it.t,tr);
-   if(got===it.parts.length){ var m={}; m[it.t]=tr; cacheSet(lang,m); it.o.doneLang=lang; }
+   (it.os||[it.o]).forEach(function(o){ o.node.nodeValue=o.orig.replace(it.t,tr); });
+   if(got===it.parts.length){ var m={}; m[it.t]=tr; cacheSet(lang,m); (it.os||[it.o]).forEach(function(o){ o.doneLang=lang; }); }
   });
  });
 }
@@ -199,12 +221,23 @@ function apply(lang,subset){
  if(langChanged||subset===undefined) setTitle(lang);
  if(lang!=='hi'&&pending.length){
   var uniq={},items=[];
-  pending.forEach(function(it){ if(!uniq[it.t]){uniq[it.t]=it;items.push(it);} });
-  apiTranslate(lang,items,seq).then(function(){
-   if(seq!==apiSeq) return;
-   pending.forEach(function(it){ var c=cacheGet(lang,it.t); if(c){ it.o.node.nodeValue=it.o.orig.replace(it.t,dateWords(lang,c)); it.o.doneLang=lang; } });
-  });
+  pending.forEach(function(it){ if(!uniq[it.t]){ it.os=[it.o]; uniq[it.t]=it; items.push(it); } else uniq[it.t].os.push(it.o); });
+  apiTranslate(lang,items,seq);
  }
+ /* Search box jaisi placeholder bhi chuni language me (attribute text node nahi hota) */
+ placeholders.forEach(function(ph){ var t=ph.orig.trim();
+  if(lang==='hi'){ ph.el.setAttribute('placeholder',ph.orig); ph.doneLang='hi'; return; }
+  if(ph.doneLang===lang||ph.pendingLang===lang) return;
+  var ready=d[t]||cacheGet(lang,t);
+  if(ready){ ph.el.setAttribute('placeholder',dateWords(lang,ready)); ph.doneLang=lang; return; }
+  if(!needsApi(lang,t)) return;
+  ph.pendingLang=lang;
+  translateOne(lang,t).then(function(tr){ ph.pendingLang=null;
+   if(curLang!==lang||!tr) return;
+   var m={}; m[t]=tr; cacheSet(lang,m);
+   ph.el.setAttribute('placeholder',tr); ph.doneLang=lang;
+  }).catch(function(){ ph.pendingLang=null; });
+ });
 }
 function collect(root){
  var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
@@ -213,7 +246,14 @@ function collect(root){
    var tag=p.tagName; if(tag==='SCRIPT'||tag==='STYLE'||tag==='OPTION') return NodeFilter.FILTER_REJECT;
    if(p.closest&&p.closest('#ipo-lang-bar')) return NodeFilter.FILTER_REJECT;
    return NodeFilter.FILTER_ACCEPT;}});
- var n,added=[]; while(n=walker.nextNode()){ if(!originals.some(function(o){return o.node===n;})){ var o={node:n,orig:n.nodeValue}; originals.push(o); added.push(o); } }
+ var n,added=[]; while(n=walker.nextNode()){
+  var known=nodeSet?nodeSet.has(n):originals.some(function(o){return o.node===n;});
+  if(!known){ if(nodeSet) nodeSet.add(n); var o={node:n,orig:n.nodeValue}; originals.push(o); added.push(o); } }
+ try{ var phs=[];
+  if(root.nodeType===1&&root.hasAttribute&&root.hasAttribute('placeholder')) phs.push(root);
+  if(root.querySelectorAll) phs=phs.concat(Array.prototype.slice.call(root.querySelectorAll('[placeholder]')));
+  phs.forEach(function(el){ if(!placeholders.some(function(ph){return ph.el===el;})) placeholders.push({el:el,orig:el.getAttribute('placeholder')||''}); });
+ }catch(e){}
  return added;
 }
 function init(){
@@ -228,18 +268,21 @@ function init(){
  bar.appendChild(sel); document.body.appendChild(bar);
  apply(detect()); /* saved choice pehli baar me hi lagu */
  /* Der se aaya content (ticker/iframe) bhi saved language me: load par aur 1.5s baad dobara */
- function lateApply(){ var fresh=collect(document.body); apply(curLang,fresh.length?fresh:undefined); }
+ function lateApply(){ var fresh=collect(document.body); if(fresh.length) apply(curLang,fresh); /* poora page dobara apply karne se chalti translation reset + API kaam double ho jata tha */ }
  if(document.readyState!=='complete') window.addEventListener('load',lateApply);
  setTimeout(lateApply,1500);
- try{ var moTimer=null;
+ try{ var moTimer=null, moPending=[];
   var mo=new MutationObserver(function(muts){ var fresh=[];
    muts.forEach(function(m){ m.addedNodes.forEach(function(nd){
     if(nd.nodeType===1&&nd.id!=='ipo-lang-bar'&&!(nd.classList&&nd.classList.contains('notranslate'))) fresh=fresh.concat(collect(nd));
     else if(nd.nodeType===3&&nd.nodeValue.trim()&&nd.parentElement&&!nd.parentElement.closest('.notranslate')) fresh=fresh.concat(collect(nd.parentElement));
    }); });
    if(!fresh.length) return;
+   /* Burst me aaya content (price expand par 6 company ek-ek karke) jama karo:
+      pehle debounce har baar pichhla batch phenk deta tha, sirf aakhri batch translate hota tha */
+   moPending=moPending.concat(fresh);
    clearTimeout(moTimer);
-   moTimer=setTimeout(function(){ apply(curLang,fresh); },600); /* debounce: API cancel nahi hoga */
+   moTimer=setTimeout(function(){ var batch=moPending; moPending=[]; apply(curLang,batch); },600);
   });
   mo.observe(document.body,{childList:true,subtree:true});
  }catch(e){}
