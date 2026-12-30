@@ -124,15 +124,15 @@ var list=document.getElementById("list");
 PEOPLE.forEach(function(p){
  var stocks=(p.companies||[]).map(function(s){
   var logo=s.domain?'<img loading="lazy" src="https://www.google.com/s2/favicons?domain='+s.domain+'&sz=64" alt="" onerror="this.remove()">':initials(s.name);
-  var hold=s.unlisted?'<span class="unlisted">अनलिस्टेड कंपनी</span>':(s.holding!=null?'<span class="hold">👑 प्रमोटर होल्डिंग: '+Number(s.holding).toFixed(2)+'%</span><span class="hnote">सितंबर 2026 शेयरहोल्डिंग पैटर्न (NSE/BSE फ़ाइलिंग)'+(s.hnote?' • '+esc(s.hnote):'')+'</span>':'<span class="hnote">प्रमोटर होल्डिंग सत्यापित नहीं हुई</span>');
+  var hold=s.unlisted?'<span class="unlisted">अनलिस्टेड कंपनी</span>':(s.holding!=null?'<span class="hold">👑 प्रमोटर होल्डिंग: <span class="notranslate">'+Number(s.holding).toFixed(2)+'%</span></span><span class="hnote"><span>सितंबर 2026 शेयरहोल्डिंग पैटर्न (NSE/BSE फ़ाइलिंग)</span>'+(s.hnote?' • <span>'+esc(s.hnote)+'</span>':'')+'</span>':'<span class="hnote">प्रमोटर होल्डिंग सत्यापित नहीं हुई</span>');
   var price=s.symbol?'<div class="price" data-sym="'+s.symbol+'" data-mc="'+(s.mc||"")+'"><b>…</b><span class="chg flat">खोलने पर प्राइस लोड होगा</span></div>':'<div class="price"><b>—</b><span class="chg flat">लिस्टेड नहीं</span></div>';
   return '<div class="stock"><div class="logo">'+logo+'</div><div class="sname"><b class="notranslate">'+esc(s.name)+'</b><span class="notranslate">'+(s.symbol?'NSE: '+s.symbol:'')+'</span><span class="sdesc">'+esc(s.desc||"")+'</span>'+hold+'</div>'+price+'</div>';
  }).join("");
  var photo=p.photo?'<img loading="lazy" src="'+p.photo+'" alt="'+esc(p.name)+'" onerror="this.parentNode.textContent=\''+initials(p.name)+'\'">':initials(p.name);
  var card=document.createElement("div");card.className="card";card.dataset.name=(p.name+" "+(p.industry||"")).toLowerCase();
- card.innerHTML='<div class="top"><div class="rank notranslate">#'+p.rank+'</div><div class="photo">'+photo+'</div><div class="who"><h2 class="notranslate">'+esc(p.name)+'</h2><div class="ind">'+esc(p.industry||"")+(p.age?' • उम्र '+p.age:'')+'</div><span class="pos">👑 '+esc(p.position||"")+'</span>'+(p.photo?'<div class="credit">'+esc(p.credit||"फ़ोटो: Wikimedia Commons")+'</div>':'')+'</div><div class="worth"><b class="notranslate">'+esc(p.networth)+'</b><span>कुल संपत्ति (Forbes 2026)</span></div></div>'
+ card.innerHTML='<div class="top"><div class="rank notranslate">#'+p.rank+'</div><div class="photo">'+photo+'</div><div class="who"><h2 class="notranslate">'+esc(p.name)+'</h2><div class="ind"><span>'+esc(p.industry||"")+'</span>'+(p.age?' • <span>उम्र</span> <span class="notranslate">'+p.age+'</span>':'')+'</div><span class="pos">👑 <span>'+esc(p.position||"")+'</span></span>'+(p.photo?'<div class="credit">'+esc(p.credit||"फ़ोटो: Wikimedia Commons")+'</div>':'')+'</div><div class="worth"><b class="notranslate">'+esc(p.networth)+'</b><span>कुल संपत्ति (Forbes 2026)</span></div></div>'
  +'<details><summary>👤 बायोडाटा और जानकारी</summary><div class="bio">'+p.bio+'</div></details>'
- +'<details class="portfolio"><summary>📊 पोर्टफोलियो शेयर ('+(p.companies||[]).length+')</summary>'+stocks+'</details>';
+ +'<details class="portfolio"><summary>📊 <span>पोर्टफोलियो शेयर</span> <span class="notranslate">('+(p.companies||[]).length+')</span></summary>'+stocks+'</details>';
  list.appendChild(card);
 });
 document.getElementById("q").addEventListener("input",function(e){var q=e.target.value.toLowerCase().trim();
@@ -156,7 +156,7 @@ function loadPrice(el,idx){
    else{var m=j.chart.result[0].meta;price=m.regularMarketPrice;prev=m.chartPreviousClose||m.previousClose}
    if(!(price>0&&prev>0)||Math.abs(price-prev)/prev>0.3)throw new Error("bad");
    var pc=(price-prev)/prev*100,cls=pc>0.01?"up":(pc<-0.01?"down":"flat"),arrow=pc>0.01?"▲":(pc<-0.01?"▼":"•");
-   el.innerHTML="<b>"+fmt(price)+"</b><span class='chg "+cls+"'>"+arrow+" "+Math.abs(pc).toFixed(2)+"% आज</span>";
+   el.innerHTML="<b class='notranslate'>"+fmt(price)+"</b><span class='chg "+cls+"'><span class='notranslate'>"+arrow+" "+Math.abs(pc).toFixed(2)+"%</span> <span>आज</span></span>";
   }).catch(function(){attempt(n+1)});
  })(0);
 }
