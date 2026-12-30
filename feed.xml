@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 12:15:24 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 13:15:24 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>शाम 6:43 अपडेट: RBI रिपोर्ट — बैंकों का bad loan 1.6% पर दशकों का निचला स्तर, credit growth 17.7%; ICICI Bank पर ₹229.14 करोड़ GST demand, Sensex 81,546 पर बंद</title>
+    <link>https://ipoalert.in/news/2026-12-30-shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore.html</guid>
+    <pubDate>Wed, 30 Dec 2026 18:45:24 +0530</pubDate>
+    <description>RBI की दिसंबर 2026 Financial Stability Report में बैंकों का gross NPA सितंबर 2026 में 1.6% रहा, credit growth 17.7% और deposit growth 16.8% रही। Unsecured और gold loan में दबाव की चेतावनी के साथ ICICI Bank पर ₹229.14 करोड़ GST demand और ₹22.91 करोड़ जुर्माना बरकरार रहा, बैंक आदेश को चुनौती देगा।</description>
+    <enclosure url="https://ipoalert.in/news-img/shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore-30dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>शाम 5:43 अपडेट: Conceptia IPO 1,037 गुना भरा — 4 IPO बंद, allotment कल 31 दिसंबर; Shriram 12.2 गुना, Transline 11.9 गुना, Oswal 5.9 गुना, GMP ₹45 (55.6%) unofficial</title>
     <link>https://ipoalert.in/news/2026-12-30-shaam-1743-conceptia-1037x-4-ipo-band-allotment-kal.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Mon, 28 Dec 2026 17:48:55 +0530</pubDate>
     <description>NSE provisional आंकड़ों में FII ₹1,862.97 करोड़ के शुद्ध विक्रेता रहे, DII ने ₹1,636.64 करोड़ खरीदे। नवंबर IIP अक्टूबर के 13.2% से घटकर 2.8% रहा, रुपया 57 पैसे गिरकर 93.50 पर बंद हुआ और मंगलवार को दिसंबर derivatives expiry है।</description>
     <enclosure url="https://ipoalert.in/news-img/shaam-1743-fii-1863-crore-beche-dii-1637-iip-28-rupee-9350-28dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>शाम 4:43 अपडेट: बाजार दिन के high पर बंद — Sensex 340 अंक चढ़कर 82,519, Nifty 25,391; Anjali Labtech 54% premium पर ₹830.50 बंद, Shriram Food IPO पहले दिन 1.47 गुना भरा</title>
-    <link>https://ipoalert.in/news/2026-12-28-shaam-1643-bazaar-day-high-sensex-340-nifty-25391-anjali-54-premium-shriram-147.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-28-shaam-1643-bazaar-day-high-sensex-340-nifty-25391-anjali-54-premium-shriram-147.html</guid>
-    <pubDate>Mon, 28 Dec 2026 16:46:15 +0530</pubDate>
-    <description>Sensex 340 अंक चढ़कर 82,519 और Nifty 25,391 पर दिन के high पर बंद हुए। Anjali Labtech ₹830.50 पर 54% premium के साथ बंद हुआ, Shriram Food IPO पहले दिन 1.47 गुना भरा और रुपया 57 पैसे गिरकर 93.50 पर बंद हुआ।</description>
-    <enclosure url="https://ipoalert.in/news-img/shaam-1643-bazaar-day-high-sensex-340-nifty-25391-anjali-54-premium-28dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
