@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 13:15:24 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 14:16:32 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>शाम 7:43 अपडेट: FII ने ₹369 करोड़ बेचे, DII ने ₹2,479 करोड़ खरीदे; Jio Financial साइबर घटना के खुलासे पर 3.5% गिरा, Sensex 81,546 और Nifty 25,079 पर बंद</title>
+    <link>https://ipoalert.in/news/2026-12-30-shaam-1943-fii-369-crore-becha-dii-2479-crore-kharida-jio-financial-cyber-35-gira.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-shaam-1943-fii-369-crore-becha-dii-2479-crore-kharida-jio-financial-cyber-35-gira.html</guid>
+    <pubDate>Wed, 30 Dec 2026 19:46:32 +0530</pubDate>
+    <description>NSE provisional आंकड़ों में आज FII की ₹369.08 करोड़ शुद्ध बिकवाली और DII की ₹2,479.38 करोड़ शुद्ध खरीद रही। Jio Payments Bank में 19 दिसंबर की साइबर घटना की पुष्टि के बाद Jio Financial करीब 3.5% गिरा, कंपनी ने कहा बड़ा असर नहीं है।</description>
+    <enclosure url="https://ipoalert.in/news-img/shaam-1943-fii-369-crore-becha-dii-2479-crore-kharida-jio-financial-cyber-35-gira-30dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>शाम 6:43 अपडेट: RBI रिपोर्ट — बैंकों का bad loan 1.6% पर दशकों का निचला स्तर, credit growth 17.7%; ICICI Bank पर ₹229.14 करोड़ GST demand, Sensex 81,546 पर बंद</title>
     <link>https://ipoalert.in/news/2026-12-30-shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Mon, 28 Dec 2026 18:46:17 +0530</pubDate>
     <description>28 दिसंबर को खुले IPO के पहले दिन Conceptia Technologies SME IPO करीब 35.71 गुना भरा, GMP ₹50 (61.7%) unofficial; mainboard में Shriram Food 2.82 गुना, Transline 1.60 गुना और Oswal Cables सिर्फ 0.43 गुना भरा। चारों IPO 30 दिसंबर को बंद होंगे, allotment 31 दिसंबर, listing 4 जनवरी संभावित। बाजार Sensex 340 अंक चढ़कर 82,519 और Nifty 25,391 पर बंद हुआ था, रुपया 93.50 पर, नवंबर IIP 2.8% रहा। कल Nifty weekly expiry है। जानकारी के लिए है, निवेश सलाह नहीं।</description>
     <enclosure url="https://ipoalert.in/news-img/shaam-1843-conceptia-ipo-3571-guna-shriram-282-transline-160-oswal-043-28dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>शाम 5:43 अपडेट: FII ने ₹1,863 करोड़ बेचे, DII ने ₹1,637 करोड़ खरीदे; नवंबर IIP घटकर 2.8%, रुपया 93.50, कल Nifty expiry</title>
-    <link>https://ipoalert.in/news/2026-12-28-shaam-1743-fii-1863-crore-beche-dii-1637-iip-28-rupee-9350.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-28-shaam-1743-fii-1863-crore-beche-dii-1637-iip-28-rupee-9350.html</guid>
-    <pubDate>Mon, 28 Dec 2026 17:48:55 +0530</pubDate>
-    <description>NSE provisional आंकड़ों में FII ₹1,862.97 करोड़ के शुद्ध विक्रेता रहे, DII ने ₹1,636.64 करोड़ खरीदे। नवंबर IIP अक्टूबर के 13.2% से घटकर 2.8% रहा, रुपया 57 पैसे गिरकर 93.50 पर बंद हुआ और मंगलवार को दिसंबर derivatives expiry है।</description>
-    <enclosure url="https://ipoalert.in/news-img/shaam-1743-fii-1863-crore-beche-dii-1637-iip-28-rupee-9350-28dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
