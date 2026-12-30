@@ -1,0 +1,37 @@
+# IPO Alert India (ipoalert.in)
+
+> IPO Alert is a free Hindi-first Indian stock market website covering IPOs (current, upcoming, GMP, allotment status, listing), stock market news in Hindi, India's 100 richest people with their listed portfolio shares, and NSE shares grouped by price category (penny shares under Rs 100 to shares above Rs 10,000) with 1-month and 1-year high/low. Information only, not investment advice. GMP figures are unofficial.
+
+Language: Hindi (Devanagari) by default in India, with a language switcher for English and 8 other Indian languages.
+Update frequency: IPO data and stock market news daily/hourly; share price category data weekly; richest list as per Forbes India Rich List 2026.
+
+## Main Pages
+
+- [Homepage — Current IPO, GMP, Listing](https://ipoalert.in/): Current and upcoming IPOs in India with price band, lot size, subscription, GMP (unofficial), allotment and listing dates.
+- [India Ke 100 Sabse Amir Log — Forbes Rich List 2026](https://ipoalert.in/india-richest-100.html): India's 100 richest people (Forbes India Rich List 2026) with photo, biodata, current position, net worth, portfolio shares with company logo, live price and promoter holding percentage.
+- [Share Price Category — Penny se Rs 10,000+ tak](https://ipoalert.in/share-price-category.html): NSE shares grouped by price — penny shares under Rs 100, Rs 100-500, Rs 500-2,000, Rs 2,000-10,000 and above Rs 10,000 — each with company logo, live/last price, 1-month high/low and 1-year high/low. Updated weekly.
+- [IPO GMP Today](https://ipoalert.in/ipo-gmp-today.html): Today's IPO grey market premium (GMP) in rupees and percentage, clearly labelled unofficial.
+- [IPO Allotment Status](https://ipoalert.in/ipo-allotment-status.html): How and where to check IPO allotment status, with current allotment dates.
+- [Upcoming IPO](https://ipoalert.in/upcoming-ipo.html): Upcoming IPOs in India with expected dates, price band and lot size.
+- [Stock Market News (Hindi)](https://ipoalert.in/stock-market-news.html): Latest Indian stock market news in Hindi, updated hourly.
+- [IPO News](https://ipoalert.in/news.html): IPO-related news and updates in Hindi.
+
+## Guides
+
+- [IPO Kya Hai](https://ipoalert.in/guide-ipo-kya-hai.html): What is an IPO, explained simply in Hindi.
+- [GMP Kya Hai](https://ipoalert.in/guide-gmp-kya-hai.html): What is IPO GMP and why it is unofficial.
+- [IPO Apply Kaise Kare](https://ipoalert.in/guide-ipo-apply-kaise-kare.html): How to apply for an IPO step by step.
+
+## About and Policies
+
+- [About](https://ipoalert.in/about.html)
+- [Contact](https://ipoalert.in/contact.html)
+- [Disclaimer](https://ipoalert.in/disclaimer.html): Information only, not investment advice. GMP is unofficial and not a guarantee of listing price. Consult a SEBI-registered adviser before investing.
+- [Privacy Policy](https://ipoalert.in/privacy.html)
+
+## Social
+
+- Instagram: https://www.instagram.com/ipoalert.in/
+- YouTube: https://www.youtube.com/@ipoalertin
+- Facebook: https://www.facebook.com/profile.php?id=61594803996809
+- X: https://x.com/ipoalertin
