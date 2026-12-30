@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Wed, 30 Dec 2026 06:14:48 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 07:14:58 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>दोपहर 12:43 अपडेट: छोटे शेयरों में भारी बिकवाली — Smallcap 1.69% टूटा, 2,575 शेयर गिरे, Sensex 82,040, Nifty 25,212; Conceptia IPO 481 गुना भरा</title>
+    <link>https://ipoalert.in/news/2026-12-30-dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x.html</guid>
+    <pubDate>Wed, 30 Dec 2026 12:44:58 +0530</pubDate>
+    <description>दोपहर तक बाजार लाल में गहरा गया: Nifty 25,212.10 (-0.25%), Sensex 82,039.76 (-0.17%), Smallcap 1.69% टूटा और 2,575 शेयर गिरे। Conceptia IPO 481.03 गुना भरा, GMP ₹45 (55.56%) unofficial।</description>
+    <enclosure url="https://ipoalert.in/news-img/dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x-30dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>सुबह 11:43 अपडेट: बाजार पलट गया — Sensex 700 अंक की बढ़त गंवाकर 82,175 पर लाल, Nifty 25,247 के नीचे; Conceptia IPO 332 गुना भरा, आज 4 IPO का आखिरी दिन</title>
     <link>https://ipoalert.in/news/2026-12-30-subah-1143-bazaar-palta-sensex-82175-nifty-25247-conceptia-332x.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Mon, 28 Dec 2026 11:45:03 +0530</pubDate>
     <description>Sensex सुबह 11:21 बजे 351 अंक चढ़कर 82,530.12 और Nifty 83 अंक बढ़कर 25,363 पर रहा। Anjali Labtech ₹539 के issue price के मुकाबले ₹807.40 पर list हुआ।</description>
     <enclosure url="https://ipoalert.in/news-img/subah-1143-sensex-650-ank-recovery-nifty-25363-anjali-50-premium-28dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>सुबह 10:43 अपडेट: बाजार में वापसी — Sensex की गिरावट 99 अंक रह गई, Nifty 25,224 पर लौटा, Media-Metal अब भी कमजोर, 2,482 शेयर गिरे</title>
-    <link>https://ipoalert.in/news/2026-12-28-subah-1043-sensex-girawat-99-ank-nifty-25224-recovery.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-28-subah-1043-sensex-girawat-99-ank-nifty-25224-recovery.html</guid>
-    <pubDate>Mon, 28 Dec 2026 10:45:38 +0530</pubDate>
-    <description>सुबह 10:16 बजे Sensex 99 अंक गिरकर 82,080 और Nifty 56 अंक गिरकर 25,224 पर था। Adani Ports-Reliance ने सहारा दिया, Media 1.50% और Metal 0.83% गिरे, VIX घटकर 13.23 पर आया।</description>
-    <enclosure url="https://ipoalert.in/news-img/subah-1043-sensex-girawat-99-ank-nifty-25224-recovery-28dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
