@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 09:15:21 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 10:15:18 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>दोपहर 3:43 अपडेट: साल 2026 का आखिरी सत्र हरा बंद — Sensex 609 अंक उछलकर 82,155, Nifty 25,260; मेटल-IT दौड़े, फार्मा गिरा, रुपया 93.46, आज 4 IPO अलॉटमेंट</title>
+    <link>https://ipoalert.in/news/2026-12-31-dopahar-1543-saal-aakhri-session-sensex-82155-nifty-25260-metal-it-4-ipo-allotment.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-dopahar-1543-saal-aakhri-session-sensex-82155-nifty-25260-metal-it-4-ipo-allotment.html</guid>
+    <pubDate>Thu, 31 Dec 2026 15:45:18 +0530</pubDate>
+    <description>31 दिसंबर 2026 बाजार बंद: Sensex 608.82 अंक (0.75%) चढ़कर 82,155.24 और Nifty 181.75 अंक (0.72%) बढ़कर 25,260.40 पर बंद हुआ; Bank Nifty 62,834.65 रहा। BSE, Hindalco, TCS टॉप गेनर, UltraTech और Sun Pharma गिरे; रुपया 22 पैसे मजबूत होकर 93.46 पर आया। पूरे 2026 में Nifty करीब 3.5% गिरा। आज Conceptia समेत 4 IPO का अलॉटमेंट, GMP unofficial।</description>
+    <enclosure url="https://ipoalert.in/news-img/dopahar-1543-saal-aakhri-session-sensex-82155-nifty-25260-31dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>दोपहर 2:43 अपडेट: तांबे पर अमेरिका के 15% टैरिफ से मेटल शेयर दौड़े — Hindustan Copper 11% चढ़ा, Sensex 81,954, Nifty 25,187; YES Bank टूटा, आज 4 IPO अलॉटमेंट</title>
     <link>https://ipoalert.in/news/2026-12-31-dopahar-1443-tamba-tariff-metal-share-daude-sensex-81954-nifty-25187-4-ipo-allotment.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Tue, 29 Dec 2026 14:44:53 +0530</pubDate>
     <description>Expiry के दिन दोपहर 2:18 बजे Sensex 603 अंक गिरकर 81,916 और Nifty 209 अंक गिरकर 25,182 पर रहा। PSU Bank 2.04% और Realty 1.23% गिरे, रुपया 93.70 और crude $91 के ऊपर रहा, जबकि Conceptia IPO Day 2 में करीब 126 गुना भर चुका है।</description>
     <enclosure url="https://ipoalert.in/news-img/dopahar-1443-sensex-603-gira-81916-nifty-25182-psu-bank-204-conceptia-126-29dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>दोपहर 1:43 अपडेट: Sensex 601 अंक गिरकर 81,918, Nifty 25,186 पर; Reliance-HDFC Bank दबाव में, Tata Consumer 3.36% टूटा, Conceptia IPO करीब 113 गुना भरा</title>
-    <link>https://ipoalert.in/news/2026-12-29-dopahar-1343-sensex-601-gira-81918-nifty-25186-reliance-hdfc-conceptia-113.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-dopahar-1343-sensex-601-gira-81918-nifty-25186-reliance-hdfc-conceptia-113.html</guid>
-    <pubDate>Tue, 29 Dec 2026 13:46:28 +0530</pubDate>
-    <description>दोपहर 1:05 बजे Sensex 600.88 अंक गिरकर 81,918.20 और Nifty 204.35 अंक गिरकर 25,186.30 पर था। Reliance और HDFC Bank की बिकवाली, रुपया 93.70 तक कमजोर और crude $91 के ऊपर रहने से expiry के दिन दबाव बढ़ा, जबकि Conceptia IPO Day 2 में करीब 113 गुना भर चुका है।</description>
-    <enclosure url="https://ipoalert.in/news-img/dopahar-1343-sensex-601-gira-81918-nifty-25186-reliance-hdfc-conceptia-113-29dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
