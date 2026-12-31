@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 10:15:18 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 11:14:56 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>शाम 4:43 अपडेट: साल 2026 का फाइनल क्लोज़ — Sensex 703 अंक चढ़कर 82,249, Nifty 25,310; साल भर में Nifty 3.5% गिरा, SEBI के नए SME IPO नियम नोटिफाई</title>
+    <link>https://ipoalert.in/news/2026-12-31-shaam-1643-saal-2026-final-close-sensex-82249-nifty-25310-sebi-sme-ipo-niyam.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-shaam-1643-saal-2026-final-close-sensex-82249-nifty-25310-sebi-sme-ipo-niyam.html</guid>
+    <pubDate>Thu, 31 Dec 2026 16:44:56 +0530</pubDate>
+    <description>31 दिसंबर 2026 फाइनल क्लोज़: Sensex 702.77 अंक (0.86%) चढ़कर 82,249.19 और Nifty 231.25 अंक (0.92%) बढ़कर 25,309.90 पर बंद; Bank Nifty 62,959.55 रहा। मेटल 2.15% और रियल्टी 1.98% चढ़े, फार्मा गिरा, रुपया 93.46 पर आया। पूरे 2026 में Nifty करीब 3.5% गिरा, फार्मा 38% चढ़ा। SEBI ने SME IPO के नए ICDR नियम नोटिफाई किए, न्यूनतम आवेदन ₹1 लाख। आज 4 IPO अलॉटमेंट, Conceptia GMP ₹50 यानी 61.7% unofficial।</description>
+    <enclosure url="https://ipoalert.in/news-img/shaam-1643-saal-2026-final-close-sensex-82249-nifty-25310-sebi-sme-ipo-31dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>दोपहर 3:43 अपडेट: साल 2026 का आखिरी सत्र हरा बंद — Sensex 609 अंक उछलकर 82,155, Nifty 25,260; मेटल-IT दौड़े, फार्मा गिरा, रुपया 93.46, आज 4 IPO अलॉटमेंट</title>
     <link>https://ipoalert.in/news/2026-12-31-dopahar-1543-saal-aakhri-session-sensex-82155-nifty-25260-metal-it-4-ipo-allotment.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Tue, 29 Dec 2026 15:44:53 +0530</pubDate>
     <description>मंगलवार को expiry के दिन Sensex 459.48 अंक गिरकर 82,059.60 और Nifty 167.20 अंक गिरकर 25,223.45 पर बंद हुआ। Bank Nifty 0.93% फिसला, PSU Bank सबसे कमजोर रहा, जबकि Conceptia IPO Day 2 में करीब 154 गुना भर गया।</description>
     <enclosure url="https://ipoalert.in/news-img/dopahar-1543-bazaar-band-sensex-459-gira-82060-nifty-25223-bank-nifty-conceptia-154-29dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>दोपहर 2:43 अपडेट: Sensex 603 अंक गिरकर 81,916, Nifty 25,182 पर; PSU Bank 2.04% फिसला, crude $91 के ऊपर, Conceptia IPO करीब 126 गुना भरा</title>
-    <link>https://ipoalert.in/news/2026-12-29-dopahar-1443-sensex-603-gira-81916-nifty-25182-psu-bank-conceptia-126.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-dopahar-1443-sensex-603-gira-81916-nifty-25182-psu-bank-conceptia-126.html</guid>
-    <pubDate>Tue, 29 Dec 2026 14:44:53 +0530</pubDate>
-    <description>Expiry के दिन दोपहर 2:18 बजे Sensex 603 अंक गिरकर 81,916 और Nifty 209 अंक गिरकर 25,182 पर रहा। PSU Bank 2.04% और Realty 1.23% गिरे, रुपया 93.70 और crude $91 के ऊपर रहा, जबकि Conceptia IPO Day 2 में करीब 126 गुना भर चुका है।</description>
-    <enclosure url="https://ipoalert.in/news-img/dopahar-1443-sensex-603-gira-81916-nifty-25182-psu-bank-204-conceptia-126-29dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
