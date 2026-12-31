@@ -5,7 +5,7 @@ var IPO_CARDS=[{"slug": "conceptia-technologies", "name": "Conceptia Technologie
  function flames(n){var s='';for(var i=1;i<=5;i++)s+='<span class="'+(i<=n?'':'off')+'">\uD83D\uDD25</span>';return s;}
  function card(c){
   var type=c.typ==='sme'?'SME':'Mainboard';
-  var btns='<a class="ipocard-btn" href="ipo-analysis-'+c.slug+'.html">View Analysis</a>';
+  var btns='<a class="ipocard-btn" href="ipo-analysis-'+c.slug+'.html">View Analysis</a><button class="ipocard-btn" data-watchlist="'+c.slug+'" type="button">☆ Save karo</button>';
   if(c.sec==='await') btns+='<a class="ipocard-btn green" href="ipo-allotment-status.html">\u2713 Check Allotment</a>';
   return '<article class="ipocard" data-type="'+c.typ+'">'
   +'<div class="ipocard-top"><div class="ipocard-logo'+(c.typ==='sme'?' sme':'')+'">'+c.ini+'</div>'
@@ -16,8 +16,7 @@ var IPO_CARDS=[{"slug": "conceptia-technologies", "name": "Conceptia Technologie
   +'<div class="ipocard-stat"><span>Price Band</span><b>'+c.price+'</b><small>Lot: '+c.lot+'</small></div>'
   +'<div class="ipocard-stat"><span>Subscription</span><b class="subs">'+c.subs+'</b><small>'+c.subslabel+'</small></div>'
   +'<div class="ipocard-stat"><span>Issue Size</span><b>'+c.size+'</b><small>&nbsp;</small></div></div>'
-  +'<div class="ipocard-gmp">GMP: <b>'+c.gmppct+'</b> &nbsp;'+c.gmp+'<span class="unoff">UNOFFICIAL</span></div>'
-  +'<div class="ipocard-est">\u2728 Listing Estimate* <b>'+c.est+'</b><small>per share<br>*estimate hai, guarantee nahi</small></div>'
+  +'<div class="ipocard-gmp" style="font-size:12.5px;opacity:.92">GMP (grey market reports, koi official source nahi): <b>'+c.gmp+' ('+c.gmppct+')</b><span class="unoff">UNOFFICIAL</span><br><small>31 Dec 2026 tak ke approx aakde — listing gain ki guarantee nahi, GMP se listing price ka andaza na lagayein</small></div>'
   +'<div class="ipocard-btns">'+btns+'</div></article>';
  }
  function section(sec,title,dot){

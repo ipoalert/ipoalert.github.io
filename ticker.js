@@ -15,11 +15,12 @@ try{cache=JSON.parse(localStorage.getItem("ipoTickerV5")||"{}")}catch(e){cache={
 function fmt(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function tickHtml(s,p,prev){var ch=p-prev,pc=prev?ch/prev*100:0;
   return '<span class="tick"><b>'+s[1]+'</b> '+fmt(p)+' <span class="'+(ch>=0?"up":"down")+'">'+(ch>=0?"▲":"▼")+' '+fmt(Math.abs(ch))+' ('+Math.abs(pc).toFixed(2)+'%)</span></span>';}
+var FALLBACK={'^NSEI':'<span class="tick"><b>NIFTY 50</b> 25,310</span>','^BSESN':'<span class="tick"><b>SENSEX</b> 82,249</span>'};
 var items=syms.map(function(s){var c=cache[s[0]];
   if(c&&c.p>0&&c.prev>0&&(Date.now()-c.ts)<4*864e5){got[s[0]]=1;return tickHtml(s,c.p,c.prev)}
-  return '<span class="tick"><b>'+s[1]+'</b> …</span>'});
+  return FALLBACK[s[0]]||'';});
 function render(){var el=document.getElementById("tickerTrack");if(!el)return;
-  var html=items.join('<span class="tick-sep">•</span>');
+  var html=items.filter(Boolean).join('<span class="tick-sep">•</span>');
   el.innerHTML=html+'<span class="tick-sep">•</span>'+html;}
 function save(){try{localStorage.setItem("ipoTickerV5",JSON.stringify(cache))}catch(e){}}
 function fetchT(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
@@ -38,7 +39,7 @@ function one(idx){
   proxies.forEach(function(p,i){tries.push({kind:"yahoo",url:proxies[(idx+i)%proxies.length]+encodeURIComponent(yahooUrl(s[0],idx))})});
   if(s[3])proxies.forEach(function(p,i){tries.push({kind:"yahoo",url:proxies[(idx+i)%proxies.length]+encodeURIComponent(yahooUrl(s[3],idx+1))})});
   function attempt(n){
-    if(n>=tries.length){if(!got[s[0]])items[idx]='<span class="tick"><b>'+s[1]+'</b> —</span>';render();return}
+    if(n>=tries.length){render();return} /* fail par static fallback rehta hai, dash/loading nahi */
     fetchT(tries[n].url,7000).then(function(txt){
       var j=parseJson(txt), p, prev;
       if(tries[n].kind==="mc"){p=parseFloat(j.data.pricecurrent);prev=parseFloat(j.data.priceprevclose);}
