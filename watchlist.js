@@ -14,27 +14,27 @@ function wlHas(slug){return wlLoad().indexOf(slug)>=0}
 function wlToggle(slug){var a=wlLoad(),i=a.indexOf(slug);if(i>=0)a.splice(i,1);else a.push(slug);wlSave(a);wlPaint();return wlHas(slug)}
 function wlPaint(){document.querySelectorAll('[data-watchlist]').forEach(function(b){
  var on=wlHas(b.getAttribute('data-watchlist'));
- b.textContent=on?'★ Watchlist me saved hai (hatane ke liye dabao)':'☆ Watchlist me Save karo';
+ b.textContent=on?'★ Watchlist में सेव है (हटाने के लिए दबाओ)':'☆ Watchlist में सेव करो';
  b.setAttribute('aria-pressed',on?'true':'false');});}
 function wlDaysUntil(iso,today){var t=today?new Date(today):new Date();t.setHours(0,0,0,0);
  var d=new Date(iso+'T00:00:00');return Math.round((d-t)/86400000);}
 function wlStatus(ipo,today){var t=today?new Date(today):new Date();t.setHours(0,0,0,0);
  function D(s){return new Date(s+'T00:00:00')}
- if(t<D(ipo.open))return{label:'Upcoming',next:'Open hone me '+wlDaysUntil(ipo.open,today)+' din bache'};
- if(t<=D(ipo.close))return{label:'Open hai',next:'Close hone me '+wlDaysUntil(ipo.close,today)+' din bache'};
- if(t<D(ipo.allotment))return{label:'Band ho gaya',next:'Allotment me '+wlDaysUntil(ipo.allotment,today)+' din bache'};
- if(t<D(ipo.listing))return{label:'Allotment ho gaya / aaj hai',next:'Listing me '+wlDaysUntil(ipo.listing,today)+' din bache'};
- if(t.getTime()===D(ipo.listing).getTime())return{label:'Listing aaj hai',next:'Aaj listing hai'};
- return{label:'List ho gaya',next:'Listing ho chuki hai'};}
+ if(t<D(ipo.open))return{label:'Upcoming',next:'Open होने में '+wlDaysUntil(ipo.open,today)+' दिन बचे'};
+ if(t<=D(ipo.close))return{label:'Open है',next:'Close होने में '+wlDaysUntil(ipo.close,today)+' दिन बचे'};
+ if(t<D(ipo.allotment))return{label:'बंद हो गया',next:'Allotment में '+wlDaysUntil(ipo.allotment,today)+' दिन बचे'};
+ if(t<D(ipo.listing))return{label:'Allotment हो गया / आज है',next:'Listing में '+wlDaysUntil(ipo.listing,today)+' दिन बचे'};
+ if(t.getTime()===D(ipo.listing).getTime())return{label:'Listing आज है',next:'आज listing है'};
+ return{label:'लिस्ट हो गया',next:'Listing हो चुकी है'};}
 function wlICS(ipo){function dt(s){return s.replace(/-/g,'')}
  function ev(date,title,desc){return ['BEGIN:VEVENT','UID:'+ipo.slug+'-'+date+'@ipoalert.in','DTSTAMP:20261231T000000Z',
   'DTSTART;VALUE=DATE:'+dt(date),'SUMMARY:'+title,'DESCRIPTION:'+desc+' https://ipoalert.in/'+ipo.page,
   'BEGIN:VALARM','TRIGGER:-PT9H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT'].join('\r\n')}
  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IPO Alert//Watchlist//HI',
-  ev(ipo.open,ipo.name+' IPO open hoga','IPO bidding shuru. Price band '+ipo.price+'.'),
-  ev(ipo.close,ipo.name+' IPO close hoga','IPO bidding ka aakhri din.'),
-  ev(ipo.allotment,ipo.name+' IPO allotment','Allotment status registrar/BSE/NSE par check karein.'),
-  ev(ipo.listing,ipo.name+' IPO listing','Listing ka din.',''),
+  ev(ipo.open,ipo.name+' IPO ओपन होगा','IPO bidding शुरू। Price band '+ipo.price+'.'),
+  ev(ipo.close,ipo.name+' IPO बंद होगा','IPO bidding का आख़िरी दिन।'),
+  ev(ipo.allotment,ipo.name+' IPO allotment','Allotment status registrar/BSE/NSE पर चेक करें।'),
+  ev(ipo.listing,ipo.name+' IPO listing','Listing का दिन।',''),
   'END:VCALENDAR'].join('\r\n');}
 function wlDownloadICS(slug){var ipo=IPO_WATCHLIST_DATA.filter(function(x){return x.slug===slug})[0];if(!ipo)return;
  var blob=new Blob([wlICS(ipo)],{type:'text/calendar'});var a=document.createElement('a');
