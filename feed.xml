@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 07:15:23 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 08:21:42 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>दोपहर 1:43 अपडेट: साल के आखिरी सत्र में बाजार में तेज रिकवरी — Sensex 81,990, Nifty 25,214; BSE 4.03% चढ़ा, UltraTech 3.88% गिरा, आज 4 IPO अलॉटमेंट</title>
+    <link>https://ipoalert.in/news/2026-12-31-dopahar-1343-sensex-81990-nifty-25214-bse-metal-pharma-4-ipo-allotment.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-dopahar-1343-sensex-81990-nifty-25214-bse-metal-pharma-4-ipo-allotment.html</guid>
+    <pubDate>Thu, 31 Dec 2026 13:51:41 +0530</pubDate>
+    <description>31 दिसंबर 2026 दोपहर अपडेट: Sensex करीब 81,990 और Nifty 25,214 पर मजबूत रिकवरी में रहे; BSE Ltd 4.03% चढ़ा, UltraTech Cement 3.88% गिरा, मेटल मजबूत और फार्मा कमजोर रहा। रुपया 93.75 के पास, Brent 6–87 के दायरे में; आज Conceptia समेत 4 IPO का अलॉटमेंट, GMP unofficial।</description>
+    <enclosure url="https://ipoalert.in/news-img/dopahar-1343-sensex-81990-nifty-25214-bse-metal-pharma-4-allotment-31dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>दोपहर 12:43 अपडेट: साल के आखिरी सत्र में बाजार सपाट — Sensex 81,560, Nifty 25,089; 2027 में Nifty 29,500 का अनुमान, रुपया 6 हफ्ते के निचले स्तर 93.75 पर, आज 4 IPO अलॉटमेंट</title>
     <link>https://ipoalert.in/news/2026-12-31-dopahar-1243-sensex-81560-nifty-25089-nifty-29500-2027-rupee-9375-4-ipo-allotment.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Tue, 29 Dec 2026 12:45:17 +0530</pubDate>
     <description>Expiry के दिन दोपहर में बिकवाली तेज़ — Sensex 82,004 और Nifty 25,208 पर लाल, PSU Bank करीब 2% नीचे, HDFC Bank सबसे बड़ा drag, crude $91 के ऊपर और रुपया 93.63 पर कमजोर। Conceptia IPO Day 2 में करीब 74 गुना भरा, GMP unofficial।</description>
     <enclosure url="https://ipoalert.in/news-img/dopahar-1243-sensex-515-gira-nifty-25208-psu-bank-2-hdfc-bel-tata-consumer-29dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>सुबह 11:43 अपडेट: Sensex 82,412 और Nifty 25,326 लाल, Premier Explosives 13% उछला; Conceptia IPO Day 2 में करीब 74 गुना भरा, crude $91 के ऊपर</title>
-    <link>https://ipoalert.in/news/2026-12-29-subah-1143-sensex-82412-nifty-25326-premier-explosives-13-conceptia-74.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-subah-1143-sensex-82412-nifty-25326-premier-explosives-13-conceptia-74.html</guid>
-    <pubDate>Tue, 29 Dec 2026 11:45:14 +0530</pubDate>
-    <description>Expiry के दिन Sensex 82,411.91 और Nifty 25,325.50 पर लाल रहे। Premier Explosives ₹375 करोड़ के defence order पर करीब 13% उछला, Cyient DLM 12% टूटा, crude $91.31 और रुपया 93.63 पर रहा, जबकि Conceptia IPO करीब 74.46 गुना भर गया।</description>
-    <enclosure url="https://ipoalert.in/news-img/subah-1143-sensex-82412-nifty-25326-premier-explosives-13-conceptia-74-29dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
