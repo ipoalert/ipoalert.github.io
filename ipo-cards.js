@@ -5,18 +5,18 @@ var IPO_CARDS=[{"slug": "conceptia-technologies", "name": "Conceptia Technologie
  function flames(n){var s='';for(var i=1;i<=5;i++)s+='<span class="'+(i<=n?'':'off')+'">\uD83D\uDD25</span>';return s;}
  function card(c){
   var type=c.typ==='sme'?'SME':'Mainboard';
-  var btns='<a class="ipocard-btn" href="ipo-analysis-'+c.slug+'.html">View Analysis</a><button class="ipocard-btn" data-watchlist="'+c.slug+'" type="button">☆ Save karo</button>';
+  var btns='<a class="ipocard-btn" href="ipo-analysis-'+c.slug+'.html">View Analysis</a><button class="ipocard-btn" data-watchlist="'+c.slug+'" type="button">☆ सेव करो</button>';
   if(c.sec==='await') btns+='<a class="ipocard-btn green" href="ipo-allotment-status.html">\u2713 Check Allotment</a>';
   return '<article class="ipocard" data-type="'+c.typ+'">'
   +'<div class="ipocard-top"><div class="ipocard-logo'+(c.typ==='sme'?' sme':'')+'">'+c.ini+'</div>'
   +'<div><div class="ipocard-name">'+c.name+'</div><div class="ipocard-dates">'+c.dates+'</div></div>'
-  +'<div class="ipocard-flames" title="Demand heat (subscription ke hisaab se, salah nahi)">'+flames(c.flames)+'</div></div>'
+  +'<div class="ipocard-flames" title="Demand heat (subscription के हिसाब से, सलाह नहीं)">'+flames(c.flames)+'</div></div>'
   +'<div class="ipocard-badges"><span class="ipocard-badge'+(c.sec==='await'?' list':'')+'">'+c.badge+'</span><span class="ipocard-badge type">'+type+'</span></div>'
   +'<div class="ipocard-stats">'
   +'<div class="ipocard-stat"><span>Price Band</span><b>'+c.price+'</b><small>Lot: '+c.lot+'</small></div>'
   +'<div class="ipocard-stat"><span>Subscription</span><b class="subs">'+c.subs+'</b><small>'+c.subslabel+'</small></div>'
   +'<div class="ipocard-stat"><span>Issue Size</span><b>'+c.size+'</b><small>&nbsp;</small></div></div>'
-  +'<div class="ipocard-gmp" style="font-size:12.5px;opacity:.92">GMP (grey market reports, koi official source nahi): <b>'+c.gmp+' ('+c.gmppct+')</b><span class="unoff">UNOFFICIAL</span><br><small>31 Dec 2026 tak ke approx aakde — listing gain ki guarantee nahi, GMP se listing price ka andaza na lagayein</small></div>'
+  +'<div class="ipocard-gmp" style="font-size:12.5px;opacity:.92">GMP (grey market reports, कोई आधिकारिक स्रोत नहीं): <b>'+c.gmp+' ('+c.gmppct+')</b><span class="unoff">UNOFFICIAL</span><br><small>31 Dec 2026 तक के लगभग आँकड़े — listing gain की गारंटी नहीं, GMP से listing price का अंदाज़ा न लगाएँ</small></div>'
   +'<div class="ipocard-btns">'+btns+'</div></article>';
  }
  function section(sec,title,dot){
@@ -26,9 +26,9 @@ var IPO_CARDS=[{"slug": "conceptia-technologies", "name": "Conceptia Technologie
  }
  host.innerHTML='<section class="ipocards"><div class="ipocards-head"><h3>Current IPO <span class="ipocards-active">'+IPO_CARDS.length+' Active</span></h3>'
  +'<div class="ipocards-filter" role="tablist"><button class="on" data-f="all">All</button><button data-f="mainboard">Mainboard</button><button data-f="sme">SME</button></div></div>'
- +section('live','Live &amp; Applicable — aaj koi IPO open nahi','dot-live')
+ +section('live','Live &amp; Applicable — आज कोई IPO ओपन नहीं','dot-live')
  +section('await','Awaiting Allotment &amp; Listing','dot-await')
- +'<p class="ipocards-note">Subscription final aur GMP 31 Dec 2026 ke approx aakde hain, trackers par alag ho sakte hain. <b>GMP unofficial hai</b> — SEBI is par bharosa na karne ki salah deta hai, listing gain ki koi guarantee nahi. Flame sirf demand (subscription) ka sanket hai, apply/avoid ki salah nahi. Ye jaankari hai, investment advice nahi.</p></section>';
+ +'<p class="ipocards-note">Subscription final और GMP 31 Dec 2026 के लगभग आँकड़े हैं, trackers पर अलग हो सकते हैं। <b>GMP अनऑफिशियल है</b> — SEBI इस पर भरोसा न करने की सलाह देता है, listing gain की कोई गारंटी नहीं। Flame सिर्फ़ demand (subscription) का संकेत है, apply/avoid की सलाह नहीं। यह जानकारी है, निवेश सलाह नहीं।</p></section>';
  host.querySelectorAll('.ipocards-filter button').forEach(function(b){
   b.addEventListener('click',function(){
    host.querySelectorAll('.ipocards-filter button').forEach(function(x){x.classList.remove('on');});
