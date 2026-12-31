@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 21:15:24 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 22:14:40 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 3:43 अपडेट: 2027 में Sensex 1,00,000 और Nifty 30,000 का लक्ष्य — ICICI Direct सबसे तेज, Jefferies 29,500, Nomura 28,000; फिर भी जनवरी की शुरुआत सुस्त रहने के संकेत</title>
+    <link>https://ipoalert.in/news/2027-01-01-raat-0343-sensex-1-lakh-nifty-30000-2027-target.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-raat-0343-sensex-1-lakh-nifty-30000-2027-target.html</guid>
+    <pubDate>Fri, 01 Jan 2027 03:44:39 +0530</pubDate>
+    <description>ICICI Direct ने दिसंबर 2027 तक Sensex 1,00,000 और Nifty 30,000 का लक्ष्य दिया, Jefferies का लक्ष्य 29,500 और Nomura का 28,000 है। फिर भी ब्रोकरेज जनवरी में Nifty के 24,500 से 26,000 के दायरे में रहने की बात कह रहे हैं और नजर दिसंबर तिमाही नतीजों पर है।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-0343-sensex-1-lakh-nifty-30000-2027-target-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 2:43 अपडेट: 2027 के पहले सत्र में Cupid, HDFC Life, Axis Bank और Yes Bank पर नजर; RBI की चेतावनी — घरेलू कर्ज GDP का 45.9%</title>
     <link>https://ipoalert.in/news/2027-01-01-raat-0243-aaj-nazar-cupid-hdfc-life-axis-yes-bank-rbi-karj.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 02:45:29 +0530</pubDate>
     <description>RBL Bank की ₹173.08 करोड़ और IRFC की ₹396.91 करोड़ GST मांग में बड़ी राहत मिली, जबकि LIC को ₹505.91 करोड़ का GST आदेश मिला। IndiGo Navi Mumbai से अंतरराष्ट्रीय उड़ानें शुरू करेगी और GE Shipping दो नए vessel बनाएगी।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-0243-rbl-irfc-gst-rahat-lic-506-crore-demand-indigo-ge-shipping-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 1:43 अपडेट: IIP सिर्फ 2.8%, 13 महीने का सबसे निचला स्तर; mining 4.7% घटा, manufacturing 2.8%, Conceptia GMP ₹45 (55.6%) unofficial</title>
-    <link>https://ipoalert.in/news/2026-12-30-raat-0143-iip-28-percent-13-mahine-nichla-mining-47-manufacturing-28.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-raat-0143-iip-28-percent-13-mahine-nichla-mining-47-manufacturing-28.html</guid>
-    <pubDate>Wed, 30 Dec 2026 01:45:10 +0530</pubDate>
-    <description>नवंबर में औद्योगिक उत्पादन सिर्फ 2.8% बढ़ा, जो 13 महीने का सबसे निचला स्तर है। Manufacturing 2.8% और mining में 4.7% गिरावट रही, जबकि अक्टूबर में IIP 14.2% था। Sensex 82,182 और Nifty 25,275 पर बंद हुए थे।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-0143-iip-28-percent-13-mahine-nichla-mining-47-manufacturing-28-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
