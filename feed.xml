@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 16:15:37 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 17:15:56 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 10:43 अपडेट: Conceptia Technologies IPO अलॉटमेंट जारी, 1,037 गुना सब्सक्राइब हुआ इश्यू; GMP करीब 52 रुपये यानी 64.2% unofficial, रिफंड व डीमैट क्रेडिट 1 जनवरी और लिस्टिंग 4 जनवरी को</title>
+    <link>https://ipoalert.in/news/2026-12-31-raat-2243-conceptia-allotment-out-gmp-52-unofficial-4-january-listing.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-raat-2243-conceptia-allotment-out-gmp-52-unofficial-4-january-listing.html</guid>
+    <pubDate>Thu, 31 Dec 2026 22:45:55 +0530</pubDate>
+    <description>Conceptia Technologies IPO का अलॉटमेंट जारी हो गया है। 1,037 गुना सब्सक्राइब हुए इस SME IPO का GMP करीब 52 रुपये यानी 64.2% unofficial है। रिफंड और डीमैट क्रेडिट 1 जनवरी, लिस्टिंग 4 जनवरी 2027 को संभावित है।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-2243-conceptia-allotment-out-gmp-52-unofficial-4-january-listing-31dec.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 9:43 अपडेट: 1 जनवरी 2027 को शेयर बाजार खुला रहेगा — NSE-BSE की छुट्टी नहीं, साल की पहली छुट्टी 26 जनवरी; 4 IPO लिस्टिंग 4 जनवरी, Sensex 82,249, Nifty 25,310</title>
     <link>https://ipoalert.in/news/2026-12-31-raat-2143-1-january-bazaar-khula-nse-bse-chhutti-nahi-4-ipo-listing.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Tue, 29 Dec 2026 21:44:42 +0530</pubDate>
     <description>Sensex 82,182 और Nifty 25,275 पर बंद होने के बावजूद FII की net खरीद ₹4,731 करोड़ रही, DII net विक्रेता रहे। अमेरिकी बाजार सपाट, crude $90 के पास और कल 4 IPO की बोली का आखिरी दिन है।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-2143-fii-4731-crore-kharid-dii-2094-bikwali-wall-street-fed-minutes-29dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 8:43 अपडेट: Brent crude $91 पार, रुपया 93.60 पर कमजोर, सोना ₹1,25,380; Conceptia IPO करीब 195 गुना भरा, कल 4 IPO की बोली का आखिरी दिन</title>
-    <link>https://ipoalert.in/news/2026-12-29-raat-2043-crude-91-rupee-9360-sona-125380-conceptia-195-guna.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-raat-2043-crude-91-rupee-9360-sona-125380-conceptia-195-guna.html</guid>
-    <pubDate>Tue, 29 Dec 2026 20:45:14 +0530</pubDate>
-    <description>Sensex 337 अंक गिरकर 82,182 और Nifty 25,275 पर बंद, BSE market cap करीब ₹2.99 लाख करोड़ घटा; चांदी ₹1,51,337 पर चढ़ी, PSU Bank सबसे कमजोर रहा।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-2043-crude-91-rupee-9360-sona-125380-conceptia-195-guna-29dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
