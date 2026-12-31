@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 18:15:20 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 19:15:43 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 12:43 अपडेट: 2027 का पहला दिन — तांबे पर अमेरिका का 15% टैरिफ आज से लागू, Polycab 8.16% उछला था; आज ऑटो बिक्री आंकड़े और 4 IPO रिफंड-डीमैट क्रेडिट, बाजार खुला</title>
+    <link>https://ipoalert.in/news/2027-01-01-raat-0043-2027-pehla-din-copper-tariff-15-auto-sales-4-ipo-refund-demat.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-raat-0043-2027-pehla-din-copper-tariff-15-auto-sales-4-ipo-refund-demat.html</guid>
+    <pubDate>Fri, 01 Jan 2027 00:45:43 +0530</pubDate>
+    <description>1 जनवरी 2027 से रिफाइंड तांबे पर अमेरिका का 15% टैरिफ लागू, Polycab 8.16% और Hindustan Copper 6.91% उछले थे। आज दिसंबर ऑटो बिक्री आंकड़े, 4 IPO रिफंड व डीमैट क्रेडिट और NSE-BSE खुले रहेंगे। Sensex 82,249.19, Nifty 25,309.90 पर बंद हुआ था।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-0043-2027-pehla-din-copper-tariff-auto-ipo-refund-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 11:43 अपडेट: सोना-चांदी में साल के आखिरी दिन रिकवरी, फिर भी सोना 2026 में 18% से ज्यादा टूटा — 2013 के बाद सबसे खराब साल; ब्रेंट 89 डॉलर, रुपया 93.46, 1 जनवरी को बाजार खुला</title>
     <link>https://ipoalert.in/news/2026-12-31-raat-2343-sona-chandi-recovery-2026-18-girwat-brent-89-rupee-9346.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Tue, 29 Dec 2026 23:44:43 +0530</pubDate>
     <description>Sensex 82,182 और Nifty 25,275 पर बंद, BSE market cap करीब ₹2.99 लाख करोड़ घटा। PSU Bank 1.49% और Defence करीब 1.95% गिरा, FII ने ₹4,731 करोड़ खरीदे, DII ने ₹2,094 करोड़ बेचे। Conceptia GMP ₹46 (56.8%) unofficial, कल Yes Bank board बैठक और 4 IPO की बोली का आखिरी दिन।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-2343-299-lakh-crore-market-cap-ghata-psu-bank-cyber-conceptia-46-29dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 10:43 अपडेट: कल Yes Bank board बैठक, 4 IPO की बोली का आखिरी दिन और 4 listing; Conceptia 195.63 गुना भरा, रात में Fed minutes पर नजर</title>
-    <link>https://ipoalert.in/news/2026-12-29-raat-2243-kal-yes-bank-board-4-ipo-last-day-fed-minutes.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-29-raat-2243-kal-yes-bank-board-4-ipo-last-day-fed-minutes.html</guid>
-    <pubDate>Tue, 29 Dec 2026 22:45:52 +0530</pubDate>
-    <description>Sensex 82,182 और Nifty 25,275 पर बंद। कल Yes Bank board बैठक, चार IPO की बोली का आखिरी दिन, चार listing और देर रात Fed minutes — बाजार के लिए भारी दिन।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-2243-kal-yes-bank-board-4-ipo-last-day-fed-minutes-29dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
