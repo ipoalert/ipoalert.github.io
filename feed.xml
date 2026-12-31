@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Thu, 31 Dec 2026 22:14:40 +0000</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 23:15:26 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>सुबह 4:43 अपडेट: 2027 के पहले सत्र में Nifty का सपोर्ट 25,200 और रेज़िस्टेंस 25,500 — Sensex 82,249, Nifty 25,310 पर बंद था; रुपया 93.46, ब्रेंट 89.23 डॉलर</title>
+    <link>https://ipoalert.in/news/2027-01-01-raat-0443-nifty-25200-support-25500-resistance.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-raat-0443-nifty-25200-support-25500-resistance.html</guid>
+    <pubDate>Fri, 01 Jan 2027 04:45:26 +0530</pubDate>
+    <description>2027 के पहले कारोबारी सत्र से पहले जानें आज के अहम स्तर: Nifty सपोर्ट 25,200, रेज़िस्टेंस 25,500, आखिरी सत्र के बढ़ने-गिरने वाले शेयर, रुपया 93.46 और ब्रेंट क्रूड 89.23 डॉलर।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-0443-nifty-25200-support-25500-resistance-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 3:43 अपडेट: 2027 में Sensex 1,00,000 और Nifty 30,000 का लक्ष्य — ICICI Direct सबसे तेज, Jefferies 29,500, Nomura 28,000; फिर भी जनवरी की शुरुआत सुस्त रहने के संकेत</title>
     <link>https://ipoalert.in/news/2027-01-01-raat-0343-sensex-1-lakh-nifty-30000-2027-target.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 03:45:08 +0530</pubDate>
     <description>Nasdaq 0.61% गिरकर 24,936 पर, S&amp;P 500 0.34% नीचे और US 10-year yield 5.06% पर रही, लेकिन Brent crude 0 के नीचे आने से भारत को राहत मिली। आज रात Fed minutes आएंगे, साथ ही 4 IPO listing और 4 खुले IPO की बोली का आखिरी दिन है।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-0343-wall-street-nasdaq-061-gira-crude-90-neeche-fed-minutes-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 2:43 अपडेट: आज RBL Bank, IRFC, IndiGo और LIC पर नजर; RBL की ₹173 करोड़ GST मांग खत्म, IRFC की ₹397 करोड़ से घटकर ₹50,000, LIC को ₹506 करोड़ का नोटिस</title>
-    <link>https://ipoalert.in/news/2026-12-30-raat-0243-rbl-irfc-gst-rahat-lic-506-crore-demand-indigo-ge-shipping.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-raat-0243-rbl-irfc-gst-rahat-lic-506-crore-demand-indigo-ge-shipping.html</guid>
-    <pubDate>Wed, 30 Dec 2026 02:45:29 +0530</pubDate>
-    <description>RBL Bank की ₹173.08 करोड़ और IRFC की ₹396.91 करोड़ GST मांग में बड़ी राहत मिली, जबकि LIC को ₹505.91 करोड़ का GST आदेश मिला। IndiGo Navi Mumbai से अंतरराष्ट्रीय उड़ानें शुरू करेगी और GE Shipping दो नए vessel बनाएगी।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-0243-rbl-irfc-gst-rahat-lic-506-crore-demand-indigo-ge-shipping-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
