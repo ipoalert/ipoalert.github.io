@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 18:15:18 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 19:15:55 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 12:43 अपडेट: 2026 में रिकॉर्ड 53 लाख से ज्यादा कारें बिकीं — Royal Enfield बिक्री 46% बढ़ी, Mahindra 29% और Hyundai 12.7% ऊपर, Maruti की दिसंबर बिक्री घटी</title>
+    <link>https://ipoalert.in/news/2027-01-02-raat-0043-auto-record-53-lakh-car-2026.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-02-raat-0043-auto-record-53-lakh-car-2026.html</guid>
+    <pubDate>Sat, 02 Jan 2027 00:45:55 +0530</pubDate>
+    <description>2026 में भारत में कारों की बिक्री 53 लाख यूनिट से ऊपर निकलकर रिकॉर्ड बनी। दिसंबर में Royal Enfield ने 1,51,474 मोटरसाइकिल बेचकर रिकॉर्ड बनाया, Mahindra की बिक्री 29% और Hyundai की 12.7% बढ़ी, जबकि Maruti की दिसंबर बिक्री 19% घटी लेकिन साल भर की बिक्री अब तक की सबसे ऊंची रही।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-0043-auto-record-53-lakh-car-2026-2jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 11:43 अपडेट: सोमवार 4 जनवरी को 4 IPO लिस्टिंग — Conceptia 1,037 गुना भरा, Shriram Food 12.53 गुना, Transline 12.20 गुना, Oswal Cables 6.09 गुना</title>
     <link>https://ipoalert.in/news/2027-01-01-raat-2343-somvaar-4-ipo-listing-conceptia-1037-guna.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 23:45:06 +0530</pubDate>
     <description>Wall Street सपाट, डॉलर index 106.92 पर 22 महीने के ऊंचे स्तर पर, सोना $3,528.40 और चांदी $40.82 पर फिसली। आज Sensex 81,546, Nifty 25,079 पर लाल बंद, FII ने ₹369 करोड़ बेचे, DII ने ₹2,479 करोड़ खरीदे। कल 4 IPO अलॉटमेंट और NDR InvIT लिस्टिंग।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-2343-fed-minutes-dollar-22-mahine-uncha-gold-3528-conceptia-gmp-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 10:43 अपडेट: कल साल का आखिरी कारोबारी दिन, 4 IPO का अलॉटमेंट और NDR InvIT लिस्टिंग; आज Sensex 81,546, Nifty 25,079 पर लाल बंद, 2,735 शेयर गिरे</title>
-    <link>https://ipoalert.in/news/2026-12-30-raat-2243-kal-saal-ka-aakhri-session-4-ipo-allotment-ndr-listing.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-raat-2243-kal-saal-ka-aakhri-session-4-ipo-allotment-ndr-listing.html</guid>
-    <pubDate>Wed, 30 Dec 2026 22:45:12 +0530</pubDate>
-    <description>31 दिसंबर साल का आखिरी सत्र है। Conceptia, Shriram Food, Transline और Oswal Cables का अलॉटमेंट प्रस्तावित है, Conceptia करीब 1,037 गुना भरा और GMP ₹45 (55.6%) unofficial है। आज Sensex 635 अंक गिरा, FII ने ₹369 करोड़ बेचे और DII ने ₹2,479 करोड़ खरीदे।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-2243-kal-saal-ka-aakhri-session-4-ipo-allotment-ndr-sensex-81546-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
