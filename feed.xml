@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 05:16:12 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 06:15:26 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>सुबह 11:43 अपडेट: ऑटो बिक्री धमाका — Mahindra की बिक्री 29% बढ़कर 1,10,940, Hyundai 12.7% ऊपर 66,129; रुपया 44 पैसे गिरकर 93.90, Kalpataru को ₹1,837 करोड़ के ऑर्डर</title>
+    <link>https://ipoalert.in/news/2027-01-01-subah-1143-auto-sales-mahindra-29-hyundai-127-rupee-9390-kalpataru.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-subah-1143-auto-sales-mahindra-29-hyundai-127-rupee-9390-kalpataru.html</guid>
+    <pubDate>Fri, 01 Jan 2027 11:45:25 +0530</pubDate>
+    <description>दिसंबर 2026 ऑटो बिक्री: Mahindra &amp; Mahindra कुल 1,10,940 वाहन (+29%), Hyundai Motor India 66,129 इकाई (+12.7%) और 2026 में रिकॉर्ड 8,24,407 बिक्री। रुपया 93.90 तक कमजोर, Brent 90 डॉलर के ऊपर, Kalpataru Projects को ₹1,837 करोड़ के ऑर्डर।</description>
+    <enclosure url="https://ipoalert.in/news-img/subah-1143-auto-sales-mahindra-29-hyundai-127-rupee-9390-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>सुबह 10:43 अपडेट: गिरावट से बाजार की वापसी — Sensex सिर्फ 20 अंक नीचे 82,229, Nifty 25,267 पर; Maruti आगे, SBI Life दबाव में, ACC-Ambuja merger आज से लागू</title>
     <link>https://ipoalert.in/news/2027-01-01-subah-1043-bazaar-waapsi-sensex-82229-nifty-25267-acc-ambuja-merger.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 10:46:02 +0530</pubDate>
     <description>आज 4 IPO list हुए: Supreet Chemicals ₹153 (+7.75%), Sagar Defence ₹105 (+7.14%), Krishna Buildspace ₹138.99 (+2.20%) और Maharaja Polyfab ₹84 पर सपाट खुला। Sensex करीब 752 अंक ऊपर 82,934 और Nifty 25,474 के आसपास रहा, आज 4 IPO की बोली का आखिरी दिन है।</description>
     <enclosure url="https://ipoalert.in/news-img/subah-1043-4-listing-supreet-153-sagar-105-krishna-13899-maharaja-84-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>सुबह 9:43 अपडेट: बाजार हरा खुला, Sensex 667 अंक उछलकर 82,849, Nifty 25,447 के पार; Trent-Bajaj Finserv आगे, Dixon 10% टूटा, India VIX 4% से ज्यादा गिरा</title>
-    <link>https://ipoalert.in/news/2026-12-30-subah-0943-sensex-667-ank-upar-82849-nifty-25447-dixon-10-gira.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-subah-0943-sensex-667-ank-upar-82849-nifty-25447-dixon-10-gira.html</guid>
-    <pubDate>Wed, 30 Dec 2026 09:45:05 +0530</pubDate>
-    <description>30 दिसंबर की सुबह Sensex 666.77 अंक बढ़कर 82,848.75 और Nifty 172.45 अंक बढ़कर 25,447.30 पर रहा। Trent, Bajaj Finserv, IndiGo और IT शेयर आगे रहे, Dixon Technologies करीब 10% गिरा। आज 4 कंपनियों की listing और Conceptia समेत 4 IPO की बोली का आखिरी दिन है।</description>
-    <enclosure url="https://ipoalert.in/news-img/subah-0943-sensex-667-ank-upar-82849-nifty-25447-dixon-10-gira-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
