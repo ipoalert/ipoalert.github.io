@@ -1,6 +1,6 @@
 # IPO Alert India (ipoalert.in)
 
-> IPO Alert is a free Hindi-first Indian stock market website covering IPOs (current, upcoming, GMP, allotment status, listing), stock market news in Hindi, India's 100 richest people with their listed portfolio shares, and NSE shares grouped by price category (penny shares under Rs 100 to shares above Rs 10,000) with 1-month and 1-year high/low. Information only, not investment advice. GMP figures are unofficial.
+> IPO Alert is a free Hindi-first Indian stock market website covering IPOs (current, upcoming, GMP, allotment status, listing), stock market news in Hindi, India's 100 richest people with their listed portfolio shares, and NSE shares grouped by price category (penny shares under Rs 100 to shares above Rs 10,000) with 1-month and 1-year high/low. Information only, not investment advice. We do not publish numeric GMP; GMP is unofficial, see GMP Guide Hindi.
 
 Language: Hindi (Devanagari) by default in India, with a language switcher for English and 8 other Indian languages.
 Update frequency: IPO data and stock market news daily/hourly; share price category data weekly; richest list as per Forbes India Rich List 2026.
