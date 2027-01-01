@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 08:14:56 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 09:14:48 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>दोपहर 2:43 अपडेट: वापसी के बाद बाजार फिर फिसला — Sensex 174 अंक गिरकर 82,075, Nifty 25,259; Maruti की दिसंबर बिक्री 19% घटी, फिर भी 2,575 शेयर हरे</title>
+    <link>https://ipoalert.in/news/2027-01-01-dopahar-1443-bazaar-phisla-sensex-82075-nifty-25259-maruti-sales-19.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-dopahar-1443-bazaar-phisla-sensex-82075-nifty-25259-maruti-sales-19.html</guid>
+    <pubDate>Fri, 01 Jan 2027 14:44:48 +0530</pubDate>
+    <description>2027 के पहले सत्र में दोपहर 2 बजे Sensex 173.74 अंक गिरकर 82,075.45 और Nifty 25,259.05 पर रहा। PSU Bank, IT और Oil and Gas दबाव में, FMCG और Auto संभले। Maruti की दिसंबर बिक्री 19.14% घटकर 1.76 लाख इकाई रही, अनुमान से कम।</description>
+    <enclosure url="https://ipoalert.in/news-img/dopahar-1443-bazaar-phisla-sensex-82075-nifty-25259-maruti-19-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>दोपहर 1:43 अपडेट: बाजार हरे निशान में वापस — Sensex 80 अंक बढ़कर 82,329, Nifty 25,330 पर; Eicher Motors 5% उछलकर नए शिखर पर, Royal Enfield की रिकॉर्ड बिक्री 1,51,474</title>
     <link>https://ipoalert.in/news/2027-01-01-dopahar-1343-bazaar-waapsi-sensex-82329-nifty-25330-eicher-5.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 13:47:38 +0530</pubDate>
     <description>बुधवार 30 दिसंबर दोपहर में Sensex दिन के high से 1,300 अंक से ज्यादा टूटकर 81,610.73 और Nifty 25,069.20 पर आ गया। BSE कंपनियों का market cap ₹508.35 लाख करोड़ से घटकर ₹501.98 लाख करोड़ रह गया। BSE 4.06% और Jio Finance 2.81% गिरा, Fed minutes से पहले बाजार सतर्क है।</description>
     <enclosure url="https://ipoalert.in/news-img/dopahar-1343-sensex-1300-ank-toota-636-lakh-crore-ghata-nifty-25069-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>दोपहर 12:43 अपडेट: छोटे शेयरों में भारी बिकवाली — Smallcap 1.69% टूटा, 2,575 शेयर गिरे, Sensex 82,040, Nifty 25,212; Conceptia IPO 481 गुना भरा</title>
-    <link>https://ipoalert.in/news/2026-12-30-dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x.html</guid>
-    <pubDate>Wed, 30 Dec 2026 12:44:58 +0530</pubDate>
-    <description>दोपहर तक बाजार लाल में गहरा गया: Nifty 25,212.10 (-0.25%), Sensex 82,039.76 (-0.17%), Smallcap 1.69% टूटा और 2,575 शेयर गिरे। Conceptia IPO 481.03 गुना भरा, GMP ₹45 (55.56%) unofficial।</description>
-    <enclosure url="https://ipoalert.in/news-img/dopahar-1243-smallcap-169-gira-sensex-82040-nifty-25212-conceptia-481x-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
