@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 09:14:48 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 10:14:35 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>शाम 3:43 अपडेट: 2027 का पहला सत्र फ्लैट बंद — Sensex 23 अंक गिरकर 82,226, Nifty 25,293 पर; फिर भी 2,719 शेयर हरे, Auto-FMCG आगे और Oil-Gas सबसे पीछे</title>
+    <link>https://ipoalert.in/news/2027-01-01-shaam-1543-bazaar-band-sensex-82226-nifty-25293-flat.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-shaam-1543-bazaar-band-sensex-82226-nifty-25293-flat.html</guid>
+    <pubDate>Fri, 01 Jan 2027 15:44:34 +0530</pubDate>
+    <description>1 जनवरी 2027 को Sensex 82,225.70 और Nifty 25,292.80 पर लगभग फ्लैट बंद हुए। 2,719 शेयर बढ़े, Auto और FMCG सेक्टर आगे रहे, Oil-Gas और PSU Bank दबाव में रहे। Brent 90 डॉलर के ऊपर और रुपया 93.65 के आसपास कमजोर रहा।</description>
+    <enclosure url="https://ipoalert.in/news-img/shaam-1543-bazaar-band-sensex-82226-nifty-25293-flat-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>दोपहर 2:43 अपडेट: वापसी के बाद बाजार फिर फिसला — Sensex 174 अंक गिरकर 82,075, Nifty 25,259; Maruti की दिसंबर बिक्री 19% घटी, फिर भी 2,575 शेयर हरे</title>
     <link>https://ipoalert.in/news/2027-01-01-dopahar-1443-bazaar-phisla-sensex-82075-nifty-25259-maruti-sales-19.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 14:44:34 +0530</pubDate>
     <description>Patanjali Foods शेयर 26.03% गिरकर ₹219.70 के नए 52-week low पर, 4 जनवरी board बैठक में ₹965 करोड़ buyback की संशोधित शर्तों पर फैसला होगा। Sensex 81,668 और Nifty 25,087 पर लाल, Conceptia IPO 575 गुना भरा, GMP ₹45 (55.6%) unofficial।</description>
     <enclosure url="https://ipoalert.in/news-img/dopahar-1443-patanjali-foods-26-gira-sensex-81668-nifty-25087-conceptia-575x-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>दोपहर 1:43 अपडेट: Sensex दिन के high से 1,300 अंक टूटा, ₹6.36 लाख करोड़ market cap घटा, Nifty 25,069 के नीचे; BSE-Jio Finance सबसे ज्यादा गिरे</title>
-    <link>https://ipoalert.in/news/2026-12-30-dopahar-1343-sensex-1300-ank-toota-636-lakh-crore-ghata-nifty-25069.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-dopahar-1343-sensex-1300-ank-toota-636-lakh-crore-ghata-nifty-25069.html</guid>
-    <pubDate>Wed, 30 Dec 2026 13:47:38 +0530</pubDate>
-    <description>बुधवार 30 दिसंबर दोपहर में Sensex दिन के high से 1,300 अंक से ज्यादा टूटकर 81,610.73 और Nifty 25,069.20 पर आ गया। BSE कंपनियों का market cap ₹508.35 लाख करोड़ से घटकर ₹501.98 लाख करोड़ रह गया। BSE 4.06% और Jio Finance 2.81% गिरा, Fed minutes से पहले बाजार सतर्क है।</description>
-    <enclosure url="https://ipoalert.in/news-img/dopahar-1343-sensex-1300-ank-toota-636-lakh-crore-ghata-nifty-25069-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
