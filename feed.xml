@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 06:15:26 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 07:15:28 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>दोपहर 12:43 अपडेट: बाजार फ्लैट — Sensex 82,197, Nifty 25,275, फिर भी 2,376 शेयर हरे; Bernstein का 2027 लक्ष्य Nifty 28,600, APL Apollo की बिक्री मात्रा 18% घटी</title>
+    <link>https://ipoalert.in/news/2027-01-01-dopahar-1243-bazaar-flat-sensex-82197-nifty-25275-bernstein-28600-apl-apollo.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-dopahar-1243-bazaar-flat-sensex-82197-nifty-25275-bernstein-28600-apl-apollo.html</guid>
+    <pubDate>Fri, 01 Jan 2027 12:45:28 +0530</pubDate>
+    <description>2027 के पहले सत्र में दोपहर तक Sensex 82,197 और Nifty 25,275 पर फ्लैट रहा, लेकिन 2,376 शेयर बढ़े। Bernstein ने दिसंबर 2027 तक Nifty 28,600 का अनुमान दिया है, जबकि APL Apollo Tubes की तिमाही बिक्री मात्रा 18% घटकर 7,49,745 टन रही।</description>
+    <enclosure url="https://ipoalert.in/news-img/dopahar-1243-bazaar-flat-sensex-82197-nifty-25275-bernstein-28600-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>सुबह 11:43 अपडेट: ऑटो बिक्री धमाका — Mahindra की बिक्री 29% बढ़कर 1,10,940, Hyundai 12.7% ऊपर 66,129; रुपया 44 पैसे गिरकर 93.90, Kalpataru को ₹1,837 करोड़ के ऑर्डर</title>
     <link>https://ipoalert.in/news/2027-01-01-subah-1143-auto-sales-mahindra-29-hyundai-127-rupee-9390-kalpataru.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 11:44:47 +0530</pubDate>
     <description>सुबह करीब 700 अंक उछला Sensex दोपहर से पहले 82,175 पर लाल हो गया और Nifty 25,247 पर फिसला; छोटे शेयरों में बिकवाली बढ़ी, Conceptia IPO करीब 332 गुना भरा।</description>
     <enclosure url="https://ipoalert.in/news-img/subah-1143-bazaar-palta-sensex-82175-nifty-25247-conceptia-332x-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>सुबह 10:43 अपडेट: 4 IPO listing हो गई — Supreet Chemicals ₹153 पर खुला (+7.75%), Sagar Defence ₹105 (+7.14%), Krishna Buildspace ₹138.99 (+2.20%), Maharaja Polyfab ₹84 पर सपाट; Sensex 82,934, Nifty 25,474</title>
-    <link>https://ipoalert.in/news/2026-12-30-subah-1043-4-listing-supreet-153-sagar-105-krishna-13899-maharaja-84.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-subah-1043-4-listing-supreet-153-sagar-105-krishna-13899-maharaja-84.html</guid>
-    <pubDate>Wed, 30 Dec 2026 10:46:02 +0530</pubDate>
-    <description>आज 4 IPO list हुए: Supreet Chemicals ₹153 (+7.75%), Sagar Defence ₹105 (+7.14%), Krishna Buildspace ₹138.99 (+2.20%) और Maharaja Polyfab ₹84 पर सपाट खुला। Sensex करीब 752 अंक ऊपर 82,934 और Nifty 25,474 के आसपास रहा, आज 4 IPO की बोली का आखिरी दिन है।</description>
-    <enclosure url="https://ipoalert.in/news-img/subah-1043-4-listing-supreet-153-sagar-105-krishna-13899-maharaja-84-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
