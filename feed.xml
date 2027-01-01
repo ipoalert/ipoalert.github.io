@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 14:15:43 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 15:15:14 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 8:43 अपडेट: बिजली खपत 7.4% बढ़कर 147.20 अरब यूनिट, Meesho रिकॉर्ड ₹296.50 — सोना ₹1,24,590, चांदी ₹1,50,614</title>
+    <link>https://ipoalert.in/news/2027-01-01-raat-2043-bijli-khapat-147-arab-unit-meesho-record-296-sona-chandi.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-01-raat-2043-bijli-khapat-147-arab-unit-meesho-record-296-sona-chandi.html</guid>
+    <pubDate>Fri, 01 Jan 2027 20:45:14 +0530</pubDate>
+    <description>दिसंबर में बिजली खपत 7.4% बढ़कर 147.20 अरब यूनिट, पीक डिमांड 253.06 GW; Meesho रिकॉर्ड ₹296.50 तक पहुंचा, MCX पर सोना ₹1,24,590 और चांदी ₹1,50,614 पर बंद। सोमवार को बाजार की नजर तेल, रुपये और वैश्विक संकेतों पर रहेगी।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-2043-bijli-khapat-147-arab-unit-meesho-record-sona-chandi-1jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>शाम 7:43 अपडेट: SEBI ने ₹1,500 करोड़ के 2 IPO मंजूर किए — Royal Chain ₹1,000 करोड़, Shreejikrupa ₹500 करोड़; FII-DII दोनों ने आज बिकवाली की</title>
     <link>https://ipoalert.in/news/2027-01-01-shaam-1943-sebi-1500-crore-2-ipo-royal-chain-shreejikrupa-fii-dii-bikwali.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Wed, 30 Dec 2026 19:46:32 +0530</pubDate>
     <description>NSE provisional आंकड़ों में आज FII की ₹369.08 करोड़ शुद्ध बिकवाली और DII की ₹2,479.38 करोड़ शुद्ध खरीद रही। Jio Payments Bank में 19 दिसंबर की साइबर घटना की पुष्टि के बाद Jio Financial करीब 3.5% गिरा, कंपनी ने कहा बड़ा असर नहीं है।</description>
     <enclosure url="https://ipoalert.in/news-img/shaam-1943-fii-369-crore-becha-dii-2479-crore-kharida-jio-financial-cyber-35-gira-30dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>शाम 6:43 अपडेट: RBI रिपोर्ट — बैंकों का bad loan 1.6% पर दशकों का निचला स्तर, credit growth 17.7%; ICICI Bank पर ₹229.14 करोड़ GST demand, Sensex 81,546 पर बंद</title>
-    <link>https://ipoalert.in/news/2026-12-30-shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-30-shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore.html</guid>
-    <pubDate>Wed, 30 Dec 2026 18:45:24 +0530</pubDate>
-    <description>RBI की दिसंबर 2026 Financial Stability Report में बैंकों का gross NPA सितंबर 2026 में 1.6% रहा, credit growth 17.7% और deposit growth 16.8% रही। Unsecured और gold loan में दबाव की चेतावनी के साथ ICICI Bank पर ₹229.14 करोड़ GST demand और ₹22.91 करोड़ जुर्माना बरकरार रहा, बैंक आदेश को चुनौती देगा।</description>
-    <enclosure url="https://ipoalert.in/news-img/shaam-1843-rbi-bank-npa-16-credit-177-icici-gst-229-crore-30dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
