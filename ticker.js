@@ -15,12 +15,18 @@ try{cache=JSON.parse(localStorage.getItem("ipoTickerV5")||"{}")}catch(e){cache={
 function fmt(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function tickHtml(s,p,prev){var ch=p-prev,pc=prev?ch/prev*100:0;
   return '<span class="tick"><b>'+s[1]+'</b> '+fmt(p)+' <span class="'+(ch>=0?"up":"down")+'">'+(ch>=0?"▲":"▼")+' '+fmt(Math.abs(ch))+' ('+Math.abs(pc).toFixed(2)+'%)</span></span>';}
-var FALLBACK={'^NSEI':'<span class="tick"><b>NIFTY 50</b> 25,310</span>','^BSESN':'<span class="tick"><b>SENSEX</b> 82,249</span>'};
+/* 31 Dec 2026 close (Yahoo Finance NSE/BSE, 1 Jan 2027 verify) — [close, prev close] */
+var FALLBACK={'^NSEI':[25309.90,25078.65],'^BSESN':[82249.19,81546.42],'^NSEBANK':[62959.55,62653.45],'RELIANCE.NS':[1231.00,1220.70],'TCS.NS':[2518.90,2432.40],'HDFCBANK.NS':[847.90,831.80],'INFY.NS':[1086.40,1088.00],'SBIN.NS':[1083.00,1071.70],'ITC.NS':[296.30,293.10],'LT.NS':[4200.00,4187.50],'ICICIBANK.NS':[1623.80,1612.00],'TMPV.NS':[246.40,249.45]};
+var liveGot={}, showFallbackMsg=false;
+function fallbackHtml(s){var f=FALLBACK[s[0]];if(!f)return '';
+  return tickHtml(s,f[0],f[1]).replace('</span>',' <small>(31 Dec close)</small></span>');}
 var items=syms.map(function(s){var c=cache[s[0]];
   if(c&&c.p>0&&c.prev>0&&(Date.now()-c.ts)<4*864e5){got[s[0]]=1;return tickHtml(s,c.p,c.prev)}
-  return FALLBACK[s[0]]||'';});
+  return fallbackHtml(s);});
 function render(){var el=document.getElementById("tickerTrack");if(!el)return;
-  var html=items.filter(Boolean).join('<span class="tick-sep">•</span>');
+  var list=items.filter(Boolean);
+  if(showFallbackMsg&&!Object.keys(liveGot).length)list=['<span class="tick">📊 भाव अभी लोड नहीं हो पाए — आख़िरी बंद भाव (31 Dec close) दिख रहे हैं</span>'].concat(list);
+  var html=list.join('<span class="tick-sep">•</span>');
   el.innerHTML=html+'<span class="tick-sep">•</span>'+html;}
 function save(){try{localStorage.setItem("ipoTickerV5",JSON.stringify(cache))}catch(e){}}
 function fetchT(u,ms){var c=new AbortController();var t=setTimeout(function(){c.abort()},ms);
@@ -45,7 +51,7 @@ function one(idx){
       if(tries[n].kind==="mc"){p=parseFloat(j.data.pricecurrent);prev=parseFloat(j.data.priceprevclose);}
       else{var m=j.chart.result[0].meta;p=m.regularMarketPrice;prev=m.chartPreviousClose||m.previousClose;}
       if(!(p>0&&prev>0)||Math.abs(p-prev)/prev>0.3)throw new Error("bad price");
-      got[s[0]]=1;cache[s[0]]={p:p,prev:prev,ts:Date.now()};save();
+      got[s[0]]=1;liveGot[s[0]]=1;showFallbackMsg=false;cache[s[0]]={p:p,prev:prev,ts:Date.now()};save();
       items[idx]=tickHtml(s,p,prev);render();
     }).catch(function(){attempt(n+1)});
   }
@@ -58,6 +64,7 @@ function load(onlyMissing){render();
   order.forEach(function(i){if(onlyMissing&&got[syms[i][0]])return;
     setTimeout(function(){one(i)},(k++)*150)});}
 load(false);
+setTimeout(function(){if(!Object.keys(liveGot).length){showFallbackMsg=true;render();}},25000);
 [15000,35000,60000,90000].forEach(function(ms){setTimeout(function(){load(true)},ms)});
 setInterval(function(){load(false)},120000);
 })();
