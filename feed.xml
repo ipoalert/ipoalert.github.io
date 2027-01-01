@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 22:15:01 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 23:16:07 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>रात 4:43 अपडेट: GST वसूली 24% बढ़कर ₹2.16 लाख करोड़ — शुद्ध संग्रह ₹1.74 लाख करोड़, अप्रैल-दिसंबर में ₹19.10 लाख करोड़ पार</title>
+    <link>https://ipoalert.in/news/2027-01-02-raat-0443-gst-vasooli-216-lakh-crore-24-badhat.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-02-raat-0443-gst-vasooli-216-lakh-crore-24-badhat.html</guid>
+    <pubDate>Sat, 02 Jan 2027 04:46:07 +0530</pubDate>
+    <description>दिसंबर में सकल GST वसूली 24% बढ़कर ₹2.16 लाख करोड़ से ऊपर, घरेलू लेनदेन ₹1.44 लाख करोड़ और आयात से ₹71,887 करोड़; रिफंड 44% बढ़ने के बावजूद शुद्ध संग्रह ₹1.74 लाख करोड़ रहा।</description>
+    <enclosure url="https://ipoalert.in/news-img/raat-0443-gst-vasooli-216-lakh-crore-24-badhat-2jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 3:43 अपडेट: Patanjali Foods बायबैक पर सोमवार बड़ा फैसला — ₹965 करोड़ योजना, ₹400 सीमा, शेयर ₹262.50 तक संभला</title>
     <link>https://ipoalert.in/news/2027-01-02-raat-0343-patanjali-foods-buyback-965-crore-board.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Thu, 31 Dec 2026 03:45:09 +0530</pubDate>
     <description>Sensex 81,546.42 और Nifty 25,078.65 पर बंद, साल भर में करीब 4% नीचे — 2015 के बाद पहली सालाना गिरावट की ओर। सोना नवंबर तक 16% गिरा, 2013 के बाद सबसे खराब साल। Conceptia GMP ₹52 (64.2%) unofficial, आज 4 IPO अलॉटमेंट और NDR InvIT लिस्टिंग।</description>
     <enclosure url="https://ipoalert.in/news-img/raat-0343-sensex-nifty-11-saal-pehli-saalana-girwat-sona-conceptia-gmp52-31dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 2:43 अपडेट: Wall Street लाल बंद — Dow 49,948, Nasdaq 1.18% गिरा, Brent तेल 2.71% टूटकर 86.95 डॉलर; आज साल का आखिरी सत्र, 4 IPO अलॉटमेंट और NDR InvIT लिस्टिंग</title>
-    <link>https://ipoalert.in/news/2026-12-31-raat-0243-wall-street-final-close-dow-49948-brent-8695-aaj-aakhri-session.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-raat-0243-wall-street-final-close-dow-49948-brent-8695-aaj-aakhri-session.html</guid>
-    <pubDate>Thu, 31 Dec 2026 02:45:14 +0530</pubDate>
-    <description>Fed minutes के बाद Wall Street के तीनों सूचकांक करीब 1% गिरकर बंद हुए, डॉलर 106.86 पर मजबूत रहा और कच्चा तेल तेज गिरा। आज भारतीय बाजार का साल का आखिरी सत्र है, 4 IPO का अलॉटमेंट और NDR InvIT की लिस्टिंग भी आज है।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-0243-wall-street-final-close-dow-49948-brent-8695-31dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
