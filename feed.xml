@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Sat, 02 Jan 2027 03:16:02 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 04:16:00 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>सुबह 9:43 अपडेट: Maruti Suzuki का स्टॉक सिर्फ 1 दिन का बचा — फैक्ट्री स्टॉक शून्य, 2 लाख से ज्यादा बुकिंग लंबित, दिसंबर बिक्री 19.1% घटी</title>
+    <link>https://ipoalert.in/news/2027-01-02-subah-0943-maruti-stock-1-din-2-lakh-booking.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-02-subah-0943-maruti-stock-1-din-2-lakh-booking.html</guid>
+    <pubDate>Sat, 02 Jan 2027 09:45:59 +0530</pubDate>
+    <description>हरियाणा आपूर्तिकर्ता के यहां आग से Maruti Suzuki का उत्पादन प्रभावित हुआ: फैक्ट्री स्टॉक शून्य, डीलर नेटवर्क के पास सिर्फ एक दिन का स्टॉक और 2 लाख से ज्यादा लंबित बुकिंग। दिसंबर बिक्री 19.1% घटकर 1,76,153 इकाई रही, जबकि 2026 रिकॉर्ड साल रहा।</description>
+    <enclosure url="https://ipoalert.in/news-img/subah-0943-maruti-stock-1-din-2-lakh-booking-2jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>सुबह 8:43 अपडेट: सोमवार 4 जनवरी नए साल की असली परीक्षा — ग्लोबल बाजार खुलेंगे, Brent तेल 90.33 डॉलर, रुपया 93.56, साथ में 4 IPO लिस्टिंग</title>
     <link>https://ipoalert.in/news/2027-01-02-subah-0843-somvaar-asli-pariksha-tel-90-global-bazaar.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Thu, 31 Dec 2026 08:45:26 +0530</pubDate>
     <description>साल 2026 के आखिरी सत्र से पहले GIFT Nifty 25,156 पर हल्के हरे संकेत हैं और बैंक शेयर नजर में रहेंगे। Yes Bank में SMBC की हिस्सेदारी 62% तक जाने की योजना पर सबसे बड़ी नजर रहेगी। NDR InvIT कल 30 दिसंबर को ही लिस्ट होकर NSE पर ₹142.71 पर बंद हुआ, आज 4 IPO का अलॉटमेंट तय होगा।</description>
     <enclosure url="https://ipoalert.in/news-img/subah-0843-gift-nifty-25156-bank-yes-bank-ndr-14271-4-allotment-31dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>सुबह 7:43 अपडेट: साल का आखिरी दिन, GIFT Nifty 25,199 पर सुस्त संकेत, Brent तेल चढ़कर 85.49 डॉलर; आज NDR InvIT लिस्टिंग और 4 IPO अलॉटमेंट, Conceptia GMP ₹52 (64.2%) unofficial</title>
-    <link>https://ipoalert.in/news/2026-12-31-subah-0743-saal-aakhri-din-gift-nifty-25199-brent-8549-ndr-listing-4-ipo-allotment.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-subah-0743-saal-aakhri-din-gift-nifty-25199-brent-8549-ndr-listing-4-ipo-allotment.html</guid>
-    <pubDate>Thu, 31 Dec 2026 07:45:41 +0530</pubDate>
-    <description>31 दिसंबर सुबह GIFT Nifty 25,199.50 पर, Sensex-Nifty की सपाट शुरुआत के संकेत। Brent 85.49 डॉलर, FII ने 369 करोड़ बेचा, DII ने 2,479 करोड़ खरीदा। आज NDR InvIT लिस्टिंग और 4 IPO अलॉटमेंट।</description>
-    <enclosure url="https://ipoalert.in/news-img/subah-0743-saal-aakhri-din-gift-nifty-25199-brent-8549-ndr-listing-4-allotment-31dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
