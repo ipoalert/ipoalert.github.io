@@ -6,8 +6,16 @@
   <atom:link href="https://ipoalert.in/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Current aur upcoming IPO, GMP (unofficial), subscription, allotment, listing gain aur har ghante stock market news Hindi me. Jaankari hai, salah nahi.</description>
   <language>hi-IN</language>
-  <lastBuildDate>Fri, 01 Jan 2027 23:16:07 +0000</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 00:15:06 +0000</lastBuildDate>
   <image><url>https://ipoalert.in/logo.png</url><title>IPO Alert India</title><link>https://ipoalert.in/</link></image>
+  <item>
+    <title>सुबह 5:43 अपडेट: SEBI ने विदेशी निवेशकों की अतिरिक्त जानकारी वाली शर्त हटाई, Goldman Sachs ने भारत को Overweight किया — Nifty लक्ष्य 28,500, कमाई वृद्धि 15% का अनुमान</title>
+    <link>https://ipoalert.in/news/2027-01-02-subah-0543-sebi-fpi-disclosure-goldman-nifty-28500.html</link>
+    <guid isPermaLink="true">https://ipoalert.in/news/2027-01-02-subah-0543-sebi-fpi-disclosure-goldman-nifty-28500.html</guid>
+    <pubDate>Sat, 02 Jan 2027 05:45:06 +0530</pubDate>
+    <description>2 जनवरी 2027 सुबह 5:43 बजे तक: SEBI ने FPI और ODI निवेशकों के लिए 2023 वाली Additional Disclosure Framework खत्म की, खरीद पर लगी रोक हटेगी। Goldman Sachs ने भारत को Overweight रखते हुए Nifty 50 का लक्ष्य 28,500 दिया और 2027-28 में कमाई वृद्धि 15% का अनुमान लगाया।</description>
+    <enclosure url="https://ipoalert.in/news-img/subah-0543-sebi-fpi-goldman-nifty-28500-2jan.jpg" type="image/jpeg"/>
+  </item>
   <item>
     <title>रात 4:43 अपडेट: GST वसूली 24% बढ़कर ₹2.16 लाख करोड़ — शुद्ध संग्रह ₹1.74 लाख करोड़, अप्रैल-दिसंबर में ₹19.10 लाख करोड़ पार</title>
     <link>https://ipoalert.in/news/2027-01-02-raat-0443-gst-vasooli-216-lakh-crore-24-badhat.html</link>
@@ -399,14 +407,6 @@
     <pubDate>Thu, 31 Dec 2026 04:45:39 +0530</pubDate>
     <description>जापान और दक्षिण कोरिया के बाजार नए साल की छुट्टी पर बंद हैं, हांगकांग में आधा दिन कारोबार होगा। भारत में आज 2026 का आखिरी सत्र है, Sensex-Nifty 11 साल में पहली सालाना गिरावट की ओर हैं और Conceptia समेत 4 IPO का अलॉटमेंट आज तय होगा।</description>
     <enclosure url="https://ipoalert.in/news-img/subah-0443-japan-korea-band-bharat-aakhri-session-4-ipo-allotment-31dec.jpg" type="image/jpeg"/>
-  </item>
-  <item>
-    <title>रात 3:43 अपडेट: साल के आखिरी दिन Sensex-Nifty 11 साल में पहली सालाना गिरावट की ओर, सोना 2013 के बाद सबसे खराब साल; Conceptia GMP ₹52 (64.2%) unofficial, आज 4 IPO अलॉटमेंट</title>
-    <link>https://ipoalert.in/news/2026-12-31-raat-0343-sensex-nifty-11-saal-pehli-saalana-girwat-sona-conceptia-gmp-52.html</link>
-    <guid isPermaLink="true">https://ipoalert.in/news/2026-12-31-raat-0343-sensex-nifty-11-saal-pehli-saalana-girwat-sona-conceptia-gmp-52.html</guid>
-    <pubDate>Thu, 31 Dec 2026 03:45:09 +0530</pubDate>
-    <description>Sensex 81,546.42 और Nifty 25,078.65 पर बंद, साल भर में करीब 4% नीचे — 2015 के बाद पहली सालाना गिरावट की ओर। सोना नवंबर तक 16% गिरा, 2013 के बाद सबसे खराब साल। Conceptia GMP ₹52 (64.2%) unofficial, आज 4 IPO अलॉटमेंट और NDR InvIT लिस्टिंग।</description>
-    <enclosure url="https://ipoalert.in/news-img/raat-0343-sensex-nifty-11-saal-pehli-saalana-girwat-sona-conceptia-gmp52-31dec.jpg" type="image/jpeg"/>
   </item>
 </channel>
 </rss>
